@@ -53,6 +53,10 @@ Developed the application as a final-year project, covering requirements analysi
 
 The application underwent User Acceptance Testing (UAT) and usability evaluation using the System Usability Scale (SUS), achieving a score of 86.56.
 
+## 🔗 Live QA Documentation
+- **Google Sheets Test Portfolio:** [[Manual Test]](https://docs.google.com/spreadsheets/d/1aVC6Dqrq1EivC3RnAOt8mX12QLYsQT9Xm4Y_INJkDQA/edit?usp=sharing)
+- **Tester:** Indah Purnama Reta
+
 ## Project Status
 
 Academic final-year project. The application was developed for SMAN 3 Padang and has not yet been deployed for operational use.
