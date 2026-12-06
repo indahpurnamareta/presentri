@@ -12,7 +12,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Mengambil tanggal hari ini secara real-time
+      
         $today = Carbon::today()->toDateString();
 
         // 1. Total seluruh guru terdaftar (tetap total keseluruhan)

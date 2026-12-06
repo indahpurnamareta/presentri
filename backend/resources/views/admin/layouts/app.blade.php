@@ -201,9 +201,7 @@
         overflow: hidden;
     }
 
- /* ==========================================================================
-       3. OPTIMALISASI TABEL MINIMALIS, TIPIS & RAPI (FONT KECIL & TIDAK TEBAL)
-       ========================================================================== */
+
     .saas-table {
         table-layout: auto;
         width: 100%;
@@ -212,12 +210,12 @@
 
     .saas-table th {
         background-color: #f8fafc !important;
-        color: #64748b !important; /* Warna text lebih soft */
-        font-size: 0.75rem !important; /* Ukuran kecil profesional */
+        color: #64748b !important; 
+        font-size: 0.75rem !important; 
         text-transform: uppercase !important;
         letter-spacing: 0.5px !important;
-        font-weight: 600 !important; /* Sedikit semi-bold hanya untuk header agar terbaca */
-        padding: 0.6rem 0.75rem !important; /* Jarak padding dirapatkan */
+        font-weight: 600 !important; 
+        padding: 0.6rem 0.75rem !important;
         border-bottom: 1px solid #e2e8f0 !important;
         white-space: nowrap;
     }
@@ -229,9 +227,9 @@
     }
 
     .saas-table td {
-        padding: 0.6rem 0.75rem !important; /* Jarak padding dirapatkan */
-        font-size: 0.775rem !important; /* Ukuran teks diperkecil */
-        font-weight: 400 !important; /* DIPAKSA TIPIS (Normal/Tidak Bold) */
+        padding: 0.6rem 0.75rem !important; 
+        font-size: 0.775rem !important; 
+        font-weight: 400 !important; 
         color: #334155 !important;
         vertical-align: middle !important;
         border-bottom: 1px solid #f1f5f9 !important;
@@ -242,13 +240,11 @@
         border-bottom: 1px solid #1f2937 !important;
     }
 
-    /* Kolom dengan teks pendek tetap satu baris */
     .kolom-pas {
         white-space: nowrap;
         width: 1%;
     }
 
-    /* Badges Status dibuat lebih tipis dan kecil */
     .badge-status {
         padding: 0.2rem 0.5rem;
         border-radius: 4px;
@@ -338,29 +334,26 @@
         color: #94a3b8 !important;
     }
 
-    /* --- PERBAIKAN DARK MODE UNTUK TABEL SAAS --- */
 
-/* Menyesuaikan teks judul nama guru agar adaptif */
 .saas-table-text-primary {
-    color: #1e293b; /* Warna gelap saat light-mode */
+    color: #1e293b; 
 }
 
-/* Ketika beralih ke Mode Gelap (.dark) */
 .dark .card.saas-card {
     background: #1e293b !important;
     border-color: #334155 !important;
 }
 
 .dark .saas-table {
-    color: #cbd5e1 !important; /* Warna teks isi tabel jadi putih abu-abu */
+    color: #cbd5e1 !important; 
 }
 
 .dark .saas-table-text-primary {
-    color: #f8fafc !important; /* Nama guru otomatis jadi putih terang */
+    color: #f8fafc !important; 
 }
 
 .dark .saas-table thead th {
-    background-color: #0f172a !important; /* Header tabel jadi deep dark */
+    background-color: #0f172a !important; 
     color: #94a3b8 !important;
     border-bottom-color: #334155 !important;
 }
@@ -370,26 +363,23 @@
 }
 
 .dark .saas-table tbody tr:hover {
-    background-color: #24334d !important; /* Efek hover baris tabel saat dark mode */
+    background-color: #24334d !important; 
 }
 
 .dark .saas-table td {
-    border-top-color: #334155 !important; /* Garis pembatas td yang halus */
+    border-top-color: #334155 !important; 
 }
 
 .dark hr {
-    border-top-color: rgba(255, 255, 255, 0.08) !important; /* Garis pembatas form-tabel beradaptasi */    
+    border-top-color: rgba(255, 255, 255, 0.08) !important;     
 }
 
-/* --- DARK MODE OVERRIDES --- */
 
-/* 1. Mengubah background dan border log-item */
 .dark .log-item {
     background-color: #1e293b !important; 
     border-color: #334155 !important;
 }
 
-/* 2. Mengubah teks agar terbaca di background gelap */
 .dark .text-dark {
     color: #f1f5f9 !important;
 }
@@ -398,20 +388,16 @@
     color: #94a3b8 !important;
 }
 
-/* 3. Menyesuaikan background ikon agar tidak terlalu terang */
 .dark .log-item [class*="bg-"] {
-    /* Jika Anda menggunakan class bg-*, sesuaikan di sini */
     filter: brightness(0.8);
 }
 
-/* Khusus untuk background ikon yang inline (seperti rgba(13, 202, 240, 0.1)) */
 .dark .log-item div[style*="background"] {
     background: rgba(255, 255, 255, 0.05) !important;
 }
 
-/* --- Footer Standar (Mode Terang) --- */
 .saas-footer {
-    background-color: #f8fafc !important; /* Warna terang yang matching dengan dashboard saas Anda */
+    background-color: #f8fafc !important; 
     border-top: 1px solid rgba(0, 0, 0, 0.04);
 }
 
@@ -422,14 +408,13 @@
     letter-spacing: 0.3px;
 }
 
-/* --- Footer Saat Mode Gelap --- */
 .dark .saas-footer {
-    background-color: #0f172a !important; /* Mengikuti warna dasar background dark mode (slate-900) */
+    background-color: #0f172a !important; 
     border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
 .dark .saas-footer-text {
-    color: #64748b !important; /* Warna teks melunak agar tidak terlalu mencolok di mode gelap */
+    color: #64748b !important; 
 }
 </style>
     

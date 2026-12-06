@@ -12,17 +12,16 @@ class StatistikController extends Controller
 {
 public function guru(Request $request, $idUser)
 {
-    // 1. Buat instance query dasar murni dari database
     $queryPresensi = Presensi::where('id_user', $idUser);
     $queryPengajuan = Pengajuan::where('id_user', $idUser)->where('status', 'disetujui');
 
-    // 2. Filter Tanggal Berdasarkan Semester jika dipilih dari Flutter
+    // 2. Filter Tanggal 
     if ($request->has('semester') && $request->semester != 'semua' && $request->semester != '') {
         $parts = explode('-', $request->semester);
         
         if (count($parts) == 2) {
-            $tahun = $parts[0];         // Contoh: 2025 atau 2026
-            $tipeSemester = strtolower($parts[1]);  // ganjil / genap
+            $tahun = $parts[0];       
+            $tipeSemester = strtolower($parts[1]);  
 
             if ($tipeSemester == 'ganjil') {
                 $tanggalMulai = $tahun . '-07-01';
@@ -32,15 +31,12 @@ public function guru(Request $request, $idUser)
                 $tanggalSelesai = $tahun . '-06-30';
             }
 
-            // Terapkan filter rentang tanggal ke query presensi dan pengajuan
+            // Terapkan filter rentang tanggal 
             $queryPresensi->whereBetween('tanggal', [$tanggalMulai, $tanggalSelesai]);
             $queryPengajuan->whereBetween('tanggal_mulai', [$tanggalMulai, $tanggalSelesai]);
         }
     }
 
-    // 3. Hitung hasil menggunakan kloning query (clone) agar tidak saling tumpang tindih
-
-    // Tepat Waktu: jika status = 'hadir' dan status_keterlambatan BUKAN 'terlambat'
     $tepat_waktu = (clone $queryPresensi)
         ->where('status', 'hadir')
         ->where(function($q) {
@@ -55,7 +51,7 @@ public function guru(Request $request, $idUser)
         ->where('status_keterlambatan', 'terlambat')
         ->count();
 
-    // Alpha / Alfa: jika status = 'alpha' (atau 'alfa' sesuai database kecil semua)
+
     $alpha = (clone $queryPresensi)
         ->where(function($q) {
             $q->where('status', 'alpha')
@@ -63,17 +59,14 @@ public function guru(Request $request, $idUser)
         })
         ->count();
 
-    // Dinas Luar: dihitung berdasarkan presensi berstatus 'dinas_luar'
     $dinas_luar = (clone $queryPresensi)
         ->where('status', 'dinas_luar')
         ->count();
 
-    // WFH: dihitung berdasarkan presensi berstatus 'wfh'
     $wfh = (clone $queryPresensi)
         ->where('status', 'wfh')
         ->count();
 
-    // Izin: diambil dari tabel pengajuan yang disetujui
     $izin = (clone $queryPengajuan)
         ->where(function($q) {
             $q->where('jenis_pengajuan', 'Izin')
@@ -81,7 +74,6 @@ public function guru(Request $request, $idUser)
         })
         ->count();
 
-    // Sakit: diambil dari tabel pengajuan yang disetujui
     $sakit = (clone $queryPengajuan)
         ->where(function($q) {
             $q->where('jenis_pengajuan', 'Sakit')
@@ -89,7 +81,6 @@ public function guru(Request $request, $idUser)
         })
         ->count();
 
-    // Cuti: diambil dari tabel pengajuan yang disetujui (antisipasi huruf besar/kecil)
     $cuti = (clone $queryPengajuan)
         ->where(function($q) {
             $q->where('jenis_pengajuan', 'Cuti')
@@ -97,7 +88,6 @@ public function guru(Request $request, $idUser)
         })
         ->count();
 
-    // 4. Return response JSON dengan key yang dicari oleh Flutter Anda
     return response()->json([
         'tepat_waktu' => $tepat_waktu,
         'terlambat'   => $terlambat,

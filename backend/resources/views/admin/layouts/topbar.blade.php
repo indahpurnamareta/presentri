@@ -1,5 +1,4 @@
 <style>
-    /* Style Khusus Topbar Modern */
     .topbar-modern {
         background: #ffffff !important;
         border: 1px solid rgba(0, 0, 0, 0.04) !important;
@@ -12,14 +11,12 @@
         transition: all 0.3s ease;
     }
 
-    /* Dukungan Otomatis Mode Gelap */
     .dark .topbar-modern {
         background: #0f172a !important;
         border-color: rgba(255, 255, 255, 0.05) !important;
         box-shadow: none !important;
     }
 
-    /* Tombol Toggle Tema */
     .btn-theme-toggle {
         width: 38px;
         height: 38px;
@@ -49,7 +46,6 @@
         color: #ffffff;
     }
 
-    /* Avatar Minimalis */
     .user-avatar {
         width: 36px;
         height: 36px;
@@ -71,7 +67,6 @@
         color: #94a3b8 !important;
     }
 
-    /* DROPDOWN PROFIL PREMIUM */
     .profile-dropdown-toggle {
         cursor: pointer;
         padding: 4px 8px;
@@ -85,7 +80,6 @@
         background: #1e293b;
     }
 
-    /* Menghilangkan panah default bootstrap jika diinginkan */
     .profile-dropdown-toggle::after {
         display: inline-block;
         margin-left: 0.55em;
@@ -141,7 +135,6 @@
         color: #ffffff !important;
     }
 
-    /* Logout Hover Effect khusus (Merah Soft) */
     .topbar-dropdown-menu .dropdown-item.logout-item:hover {
         background: #fff1f2 !important;
         color: #e11d48 !important;
@@ -150,12 +143,10 @@
         background: #4c1d24 !important;
         color: #fda4af !important;
     }
-    /* Menyelaraskan teks berlapis agar presisi */
 .d-flex.flex-column {
     line-height: 1.3;
 }
 
-/* Dukungan Mode Gelap untuk teks judul baru */
 .dark .text-dark {
     color: #f8fafc !important;
 }
@@ -163,7 +154,6 @@
     color: #64748b !important;
 }
 
-/* CSS Opsional jika memakai Opsi 1 (Efek Text Gradient Berwarna Jumper) */
 .text-gradient-saas {
     background: linear-gradient(135deg, #0f172a 0%, #059669 100%);
     -webkit-background-clip: text;

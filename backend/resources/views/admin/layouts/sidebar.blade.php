@@ -3,10 +3,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* Styling Premium & Modern untuk Sidebar dengan Background Gradasi Hero Banner */
     .app-sidebar {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        /* Diubah menjadi gradasi 135deg Deep Forest Emerald & Teal sesuai permintaan */
         background: linear-gradient(135deg, #022c22 0%, #064e3b 100%) !important; 
         padding: 1.75rem 1.15rem !important;
         width: 260px;
@@ -20,7 +18,6 @@
         transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
     }
 
-    /* Sinkronisasi otomatis saat Dark Mode aktif dengan Gradasi Slate/Gelap Mendalam */
     .dark .app-sidebar {
         background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
         border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
@@ -40,7 +37,6 @@
     .brand-icon {
         width: 42px;
         height: 42px;
-        /* Gradasi ikon putih mewah */
         background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
         border-radius: 14px;
         display: flex;
@@ -68,7 +64,7 @@
     }
 
     .brand-content small {
-        color: #6ee7b7; /* Mint cerah agar kontras elegan */
+        color: #6ee7b7; 
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.08em;
@@ -82,9 +78,8 @@
         color: #94a3b8;
     }
 
-    /* Section Header Title */
     .sidebar-title {
-        color: #34d399; /* Warna teks penanda section lebih terang dan estetik */
+        color: #34d399; 
         font-size: 0.68rem;
         font-weight: 800;
         text-transform: uppercase;
@@ -97,7 +92,6 @@
         color: #475569;
     }
 
-    /* Nav Item Base Style */
     .app-sidebar .nav-item {
         margin-bottom: 6px;
         width: 100%;
@@ -107,7 +101,7 @@
         display: flex;
         align-items: center;
         padding: 0.8rem 0.95rem;
-        color: #a7f3d0 !important; /* Warna teks bawaan lebih lembut */
+        color: #a7f3d0 !important; 
         text-decoration: none !important;
         border-radius: 12px;
         font-size: 0.875rem;
@@ -119,7 +113,6 @@
         color: #94a3b8 !important;
     }
 
-    /* Nav Icon Box */
     .nav-icon {
         width: 32px;
         height: 32px;
@@ -129,7 +122,7 @@
         border-radius: 10px;
         margin-right: 0.95rem;
         font-size: 0.95rem;
-        background: rgba(255, 255, 255, 0.06); /* Glassmorphism tipis */
+        background: rgba(255, 255, 255, 0.06); 
         color: #a7f3d0;
         transition: all 0.25s ease;
     }
@@ -139,7 +132,6 @@
         color: #64748b;
     }
 
-    /* Hover States (Slightly brighter background tint) */
     .app-sidebar .nav-item:not(.active) .nav-link:hover {
         color: #ffffff !important;
         background: rgba(255, 255, 255, 0.08);
@@ -161,13 +153,12 @@
         color: #e2e8f0;
     }
 
-    /* Active State (Premium Soft Solid Background) */
     .app-sidebar .nav-item.active .nav-link {
         color: #ffffff !important; 
-        background: rgba(255, 255, 255, 0.15); /* Menggunakan translusen padat di atas gradasi */
+        background: rgba(255, 255, 255, 0.15); 
         font-weight: 600;
         box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0, 0, 0, 0.1);
-        border-left: 4px solid #34d399; /* Indikator aktif vertikal yang modern */
+        border-left: 4px solid #34d399; 
         border-radius: 4px 12px 12px 4px;
     }
 
@@ -189,7 +180,6 @@
         color: #34d399;
     }
 
-    /* Wrapper untuk tombol toggle */
     .sidebar-toggle-wrapper {
         padding: 0 0.85rem;
         width: 100%;
@@ -229,7 +219,6 @@
         border-color: #334155;
     }
 
-    /* --- KETIKA SIDEBAR MENJADI KECIL & TIPIS (TOGGLED) --- */
     .app-sidebar.toggled {
         width: 78px !important;
         padding: 1.75rem 0.5rem !important;

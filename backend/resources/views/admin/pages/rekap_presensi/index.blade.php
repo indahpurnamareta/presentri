@@ -9,9 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -25,9 +22,6 @@
         color: #f8fafc !important;
     }
 
-    /* ==========================================================================
-       2. REKAP PRESENSI BASE STYLES
-       ========================================================================== */
     .saas-rekap {
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
@@ -67,7 +61,6 @@
         color: #94a3b8;
     }
 
-    /* Form Controls Custom */
     .saas-input, .saas-select {
         border-radius: 10px !important;
         border: 1px solid #cbd5e1 !important;
@@ -85,7 +78,6 @@
         color: #e2e8f0 !important;
     }
 
-    /* Buttons Style */
     .btn-saas-primary {
         background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
         color: #ffffff !important;

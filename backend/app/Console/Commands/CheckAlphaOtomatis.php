@@ -12,7 +12,6 @@ use Carbon\Carbon;
 
 class CheckAlphaOtomatis extends Command
 {
-    // Nama perintah yang akan dipanggil oleh sistem
     protected $signature = 'presensi:check-alpha';
     protected $description = 'Mengecek dan mencatat status Alpha jika jam pulang sudah lewat';
 
@@ -22,9 +21,6 @@ class CheckAlphaOtomatis extends Command
         $today = Carbon::today();
         $hariIniFormat = $today->format('Y-m-d');
 
-        // ===================================================================
-        // CEK 1: Apakah Jam pulang jam kerja aktif sudah lewat?
-        // ===================================================================
         $jamKerja = JamKerja::where('status', 'aktif')->first();
         
         if (!$jamKerja) {
@@ -34,23 +30,17 @@ class CheckAlphaOtomatis extends Command
 
         $waktuPulang = Carbon::today()->setTimeFromTimeString($jamKerja->jam_pulang);
 
-        // Jika saat ini BELUM melewati jam pulang, hentikan proses (jangan buat alpha dulu)
+      
         if ($now->lt($waktuPulang)) {
             $this->info('Belum waktunya, jam pulang belum lewat.');
             return 0;
         }
 
-        // ===================================================================
-        // CEK 2: Apakah hari libur? (Ya -> Lewati semua)
-        // ===================================================================
         if (HariLibur::whereDate('tanggal', $hariIniFormat)->exists()) {
             $this->info('Hari ini libur nasional/sekolah. Proses Alpha dihentikan.');
             return 0; 
         }
 
-        // ===================================================================
-        // CEK 3: Ambil seluruh GTK
-        // ===================================================================
         $daftarGtk = User::whereIn('role', ['guru']) 
                          ->where('status_akun', 'aktif') 
                          ->get();
@@ -58,18 +48,11 @@ class CheckAlphaOtomatis extends Command
         foreach ($daftarGtk as $gtk) {
             $jenisGtk = strtolower($gtk->jenis_gtk);
 
-            // ===================================================================
-            // CEK 4: Sabtu/Minggu -> Lewati 
-            // ===================================================================
+
             if ($today->isSaturday() || $today->isSunday()) {
                 continue; 
             }
-            
-            // ===================================================================
-            // CEK 5: Sudah ada record presensi hari ini? (Ya -> Lewati)
-            // ===================================================================
-            // Ini sudah mencakup Hadir normal, Terlambat, WFH Otomatis, dan Dinas Luar Otomatis
-            // karena semuanya akan masuk ke tabel presensis.
+
             $sudahPresensi = Presensi::where('id_user', $gtk->id_user)
                 ->whereDate('tanggal', $hariIniFormat)
                 ->exists();
@@ -78,9 +61,6 @@ class CheckAlphaOtomatis extends Command
                 continue;
             }
 
-            // ===================================================================
-            // CEK 6: Ada izin/sakit/cuti/WFH/dinas luar yang disetujui? (Ya -> Lewati)
-            // ===================================================================
             $adaPengajuan = Pengajuan::where('id_user', $gtk->id_user)
                 ->where('status', 'disetujui')
                 ->whereDate('tanggal_mulai', '<=', $hariIniFormat)
@@ -91,9 +71,7 @@ class CheckAlphaOtomatis extends Command
                 continue;
             }
 
-            // ===================================================================
-            // FINAL: INSERT PRESENSI -> status = alpha
-            // ===================================================================
+    
             Presensi::create([
                 'id_user' => $gtk->id_user,
                 'tanggal' => $hariIniFormat,

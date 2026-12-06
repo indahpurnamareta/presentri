@@ -4,15 +4,12 @@
 
 @section('content')
 
-<!-- Memasukkan Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
+<!--  Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -27,9 +24,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* ==========================================================================
-       2. HARI LIBUR BASE STYLES
-       ========================================================================== */
     .saas-libur {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -56,7 +50,6 @@
         box-shadow: none !important;
     }
 
-    /* Form Control Minimalis (Input, Select, dll) */
     .saas-input {
         background-color: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
@@ -137,7 +130,6 @@
     .btn-delete-icon { color: #f43f5e; }
     .btn-delete-icon:hover { background: rgba(244, 63, 94, 0.08); border-color: #fb7185; }
 
-    /* Alert Kustom Premium */
     .saas-alert {
         border: none !important;
         border-radius: 14px !important;
@@ -228,7 +220,6 @@
         border-top-color: rgba(255, 255, 255, 0.05) !important;
     }
 
-    /* Styling Kompak untuk Pagination Ramping Bebas Berantakan */
     .saas-pagination .pagination { gap: 4px; }
     .saas-pagination .page-item .page-link {
         padding: 6px 12px !important;
@@ -261,7 +252,6 @@
         border-color: #4a5568 !important;
     }
 
-    /* Global Text Dark & Muted Overrides */
     .dark .text-dark, .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
         color: #ffffff !important;
     }
@@ -451,8 +441,6 @@
                     </tbody>
                 </table>
             </div>
-
-            <!-- Pagination Ramping Kustom yang Rapi & Tidak Rusak -->
             <div class="mt-4 d-flex justify-content-center saas-pagination">
                 {{ $hariLiburs->onEachSide(1)->links('pagination::bootstrap-4') }}
             </div>

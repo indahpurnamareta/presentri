@@ -10,18 +10,14 @@ use App\Models\User;
 
 class ProfileAdminController extends Controller
 {
-    /**
-     * Menampilkan halaman edit profil
-     */
+   
     public function edit()
     {
         $user = Auth::user();
         return view('admin.pages.profile.edit', compact('user'));
     }
 
-    /**
-     * Memproses update data profil
-     */
+    
     public function update(Request $request)
     {
         $user = Auth::user();
@@ -36,12 +32,12 @@ class ProfileAdminController extends Controller
             'password_baru.confirmed' => 'Konfirmasi password baru tidak cocok.',
         ]);
 
-        // Update data basic
+      
         $user->nama = $request->nama;
         $user->username = $request->username;
         $user->no_hp = $request->no_hp;
 
-        // Jika user mengisi password baru
+       
         if ($request->filled('password_baru')) {
             $user->password = Hash::make($request->password_baru);
         }

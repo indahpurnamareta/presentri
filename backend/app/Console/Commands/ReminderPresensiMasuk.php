@@ -6,19 +6,18 @@ use Illuminate\Console\Command;
 use App\Models\User; 
 use App\Models\Presensi; 
 use App\Models\JamKerja;
-use App\Models\HariLibur; // Tambahan model HariLibur
-use App\Models\Pengajuan; // Tambahan model Pengajuan
+use App\Models\HariLibur; 
+use App\Models\Pengajuan; 
 use Carbon\Carbon;
 
 class ReminderPresensiMasuk extends Command
 {
-    // Nama command yang akan dipanggil oleh sistem
+   
     protected $signature = 'reminder:presensi-masuk';
     protected $description = 'Mengirim notifikasi pengingat presensi masuk kepada guru yang belum absen';
 
     public function handle()
     {
-        // 1. Ambil jam kerja yang sedang aktif
         $jamKerja = JamKerja::where('status', 'aktif')->first();
         
         if (!$jamKerja) {
@@ -28,16 +27,15 @@ class ReminderPresensiMasuk extends Command
 
         $now = Carbon::now();
         $hariIni = $now->format('Y-m-d');
-        $hariKe = $now->dayOfWeek; // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+        $hariKe = $now->dayOfWeek; 
 
-        // 2. PROTEKSI HARI LIBUR NASIONAL / SEKOLAH
+        //PROTEKSI HARI LIBUR NASIONAL / SEKOLAH
         $isLibur = HariLibur::whereDate('tanggal', $hariIni)->exists();
         if ($isLibur || $hariKe === 0) { // Jika hari libur atau hari Minggu, langsung stop
             $this->info('Hari ini hari libur atau hari Minggu. Reminder tidak dikirim.');
             return 0;
         }
 
-        // 3. Ambil semua User dengan role 'guru' yang memiliki fcm_token dan status aktif
         $paraGtk = User::where('role', 'guru')
                         ->where('status_akun', 'aktif')
                         ->whereNotNull('fcm_token')
@@ -47,12 +45,10 @@ class ReminderPresensiMasuk extends Command
             $jenisGtk = strtolower($gtk->jenis_gtk);
 
             
-            // Sabtu libur (dayOfWeek = 6)
             if ($hariKe === 6) {
                 continue;
             }
 
-            // 5. CEK APAKAH SUDAH PRESENSI HARI INI
             $sudahAbsen = Presensi::where('id_user', $gtk->id_user)
                                   ->whereDate('tanggal', $hariIni)
                                   ->exists();
@@ -61,7 +57,6 @@ class ReminderPresensiMasuk extends Command
                 continue; // Skip jika sudah presensi
             }
 
-            // 6. CEK APAKAH ADA IZIN/SAKIT/CUTI/DL/WFH YANG DISETUJUI HARI INI
             $adaIzin = Pengajuan::where('id_user', $gtk->id_user)
                                 ->where('status', 'disetujui')
                                 ->whereDate('tanggal_mulai', '<=', $hariIni)
@@ -69,10 +64,9 @@ class ReminderPresensiMasuk extends Command
                                 ->exists();
 
             if ($adaIzin) {
-                continue; // Skip jika sudah mengajukan perizinan resmi yang disetujui
+                continue; 
             }
 
-            // 7. JIKA lolos semua pengecekan, kirim push notification via Firebase
             $this->kirimNotifikasiFirebase($gtk, $jamKerja->jam_masuk);
         }
 

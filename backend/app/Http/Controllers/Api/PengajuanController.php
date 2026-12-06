@@ -52,7 +52,7 @@ class PengajuanController extends Controller
                 $foto = $request->file('foto_dokumentasi');
                 $namaFotoDokumentasi = time().'_dokumentasi_'.$foto->getClientOriginalName();
                 $foto->move(
-                    public_path('uploads/dokumentasi'), // Disimpan di folder terpisah agar rapi
+                    public_path('uploads/dokumentasi'), 
                     $namaFotoDokumentasi
                 );
             }
@@ -139,7 +139,7 @@ class PengajuanController extends Controller
 public function semuaPengajuan(Request $request)
     {
         try {
-            // 1. Query dasar menggunakan join murni bawaan Anda
+            // 1. Query dasar 
             $query = Pengajuan::join('users', 'pengajuan.id_user', '=', 'users.id_user')
                 ->select('pengajuan.*', 'users.nama', 'users.jenis_gtk');
 
@@ -163,7 +163,7 @@ public function semuaPengajuan(Request $request)
                 $query->where('pengajuan.status', strtolower($request->status));
             }
 
-    // 1. AMBIL PARAMETER RENTANG TANGGAL DULU (PENTING UNTUK CALENDER GENERATOR)
+    // 1. AMBIL PARAMETER RENTANG TANGGAL 
     $startDate = $request->start_date;
     $endDate = $request->end_date;
 
@@ -186,10 +186,8 @@ if ($startDate && $endDate) {
 
 }
 
-            // Urutkan data terbaru
-            $data = $query->orderBy('pengajuan.created_at', 'desc')->get();
 
-            // Kembalikan dalam bentuk List array langsung murni []
+            $data = $query->orderBy('pengajuan.created_at', 'desc')->get();
             return response()->json($data, 200);
 
         } catch (\Exception $e) {
@@ -259,7 +257,6 @@ public function cetakRekapIzinApi(Request $request)
     $startDate = $request->start_date;
     $endDate = $request->end_date;
 
-    // Gunakan Eloquent dengan Relasi 'user' (bukan menggunakan JOIN manual)
     $query = Pengajuan::with('user');
 
     // 1. Filter Tanggal
@@ -270,7 +267,7 @@ public function cetakRekapIzinApi(Request $request)
         });
     }
 
-    // 2. Filter Nama Pengaju (Mencari ke dalam relasi user)
+    // 2. Filter Nama 
     if ($request->filled('search')) {
         $query->whereHas('user', function ($q) use ($request) {
             $q->where('nama', 'like', '%' . $request->search . '%');
@@ -294,7 +291,6 @@ public function cetakRekapIzinApi(Request $request)
         });
     }
 
-    // Ambil data dengan variabel $izins agar klop dengan blade
     $izins = $query->orderBy('created_at', 'desc')->get();
 
     // Render ke view PDF
@@ -325,7 +321,7 @@ public function downloadSurat($id)
         ], 403);
     }
 
-    // 3. Render ke view blade 'surat.izin' (mewakili folder views/surat/izin.blade.php)
+    // 3. Render ke view blade 
     $pdf = Pdf::loadView('surat.izin', compact('pengajuan'))
               ->setPaper('a4', 'portrait');
 

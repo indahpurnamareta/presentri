@@ -5,9 +5,6 @@
     <style>
         body { font-family: Arial, sans-serif; font-size: 11px; color: #333; line-height: 1.4; }
         
-        /* ==========================================================================
-           STYLE KOP SURAT RESMI
-           ========================================================================== */
         .kop-surat {
             position: relative;
             width: 100%;
@@ -16,7 +13,7 @@
             margin-bottom: 2px;
         }
         .kop-surat-inner {
-            border-bottom: 1px solid #000; /* Garis tipis ganda bawah kop */
+            border-bottom: 1px solid #000; 
             padding-bottom: 8px;
             text-align: center;
         }
@@ -24,7 +21,7 @@
             position: absolute;
             top: 5px;
             left: 10px;
-            width: 70px; /* Ukuran proporsional logo dinas */
+            width: 70px; 
             height: auto;
         }
         .kop-text h1 {
@@ -51,9 +48,6 @@
             color: #222;
         }
 
-        /* ==========================================================================
-           STYLE KONTEN UTAMA
-           ========================================================================== */
         .judul-rekap {
             text-align: center;
             font-size: 13px;
@@ -63,7 +57,6 @@
             color: #111;
         }
 
-        /* Gaya Blok Informasi Filter Minimalis */
         .filter-info { 
             background-color: #f8fafc; 
             border-left: 3px solid #059669; 
@@ -87,18 +80,16 @@
         .pending { background-color: #fef7e0; color: #b06000; }
         .ditolak { background-color: #fce8e6; color: #c5221f; }
         
-        /* Tambahkan ini di dalam tag <style> agar class text-center berfungsi */
-.text-center {
-    text-align: center !important;
-}
+        .text-center {
+            text-align: center !important;
+        }
 
-/* Opsional: Memastikan teks di dalam td tabel vertikalnya proporsional di tengah */
-.data-table td {
-    vertical-align: middle;
-}
-    </style>
-</head>
-<body>
+        .data-table td {
+            vertical-align: middle;
+        }
+        </style>
+    </head>
+ <body>
 
     <div class="kop-surat">
         <div class="kop-surat-inner">

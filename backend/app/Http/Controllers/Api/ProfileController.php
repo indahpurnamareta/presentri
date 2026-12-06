@@ -63,7 +63,6 @@ public function updateProfile(Request $request)
         return response()->json(['message' => 'User tidak ditemukan'], 404);
     }
 
-    // NIP sengaja tidak diupdate demi alasan keamanan data utama (Read-Only)
     $user->nama = $request->nama;
     $user->mata_pelajaran = $request->mata_pelajaran;
     $user->no_hp = $request->no_hp;

@@ -5,9 +5,6 @@
     <style>
         body { font-family: Arial, sans-serif; font-size: 11px; color: #333; line-height: 1.4; }
         
-        /* ==========================================================================
-           STYLE KOP SURAT RESMI
-           ========================================================================== */
         .kop-surat {
             position: relative;
             width: 100%;
@@ -16,7 +13,7 @@
             margin-bottom: 2px;
         }
         .kop-surat-inner {
-            border-bottom: 1px solid #000; /* Garis tipis ganda bawah kop */
+            border-bottom: 1px solid #000; 
             padding-bottom: 8px;
             text-align: center;
         }
@@ -51,9 +48,6 @@
             color: #222;
         }
 
-        /* ==========================================================================
-           STYLE KONTEN UTAMA
-           ========================================================================== */
         .judul-rekap {
             text-align: center;
             font-size: 13px;
@@ -63,7 +57,6 @@
             color: #111;
         }
 
-        /* Gaya Blok Informasi Filter Minimalis */
         .filter-info { 
             background-color: #f8fafc; 
             border-left: 3px solid #059669; 
@@ -75,7 +68,6 @@
         .filter-info td { border: none; padding: 2px 8px 2px 0; }
         .filter-title { font-weight: bold; color: #475569; width: 100px; }
         
-        /* Tabel Utama Data User */
         table.data-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
         table.data-table th, table.data-table td { border: 1px solid #666; padding: 7px 6px; text-align: left; }
         table.data-table th { background-color: #f1f5f9; font-weight: bold; text-transform: uppercase; font-size: 9.5px; }

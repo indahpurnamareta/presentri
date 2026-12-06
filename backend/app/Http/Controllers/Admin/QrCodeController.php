@@ -10,12 +10,11 @@ use Illuminate\Support\Str;
 
 class QrCodeController extends Controller
 {
-    // Halaman QR Code tunggal
     public function index(Request $request)
     {
-        // Mengambil data QR Code yang pertama/aktif. Jika belum ada, otomatis membuat baru satu data.
+       
         $qr = QrCode::firstOrCreate(
-            [], // Kriteria pencarian kosong agar mengambil baris pertama apa saja
+            [], 
             [
                 'nama_qr' => 'QR Code Presensi Utama',
                 'kode_qr' => 'QR-' . strtoupper(Str::random(8)),
@@ -29,7 +28,7 @@ class QrCodeController extends Controller
         );
     }
 
-    // Fungsi Regenerate Kode QR (Menggantikan Store & Update lama)
+    
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -38,7 +37,7 @@ class QrCodeController extends Controller
 
         $qr = QrCode::findOrFail($id);
 
-        // Perbarui Nama dan buat string Kode QR acak baru agar token lama hangus
+        
         $qr->update([
             'nama_qr' => $request->nama_qr,
             'kode_qr' => 'QR-' . strtoupper(Str::random(8)),
@@ -53,7 +52,6 @@ class QrCodeController extends Controller
             );
     }
 
-    // Cetak QR tetap dipertahankan
     public function print($id)
     {
         $qr = QrCode::findOrFail($id);

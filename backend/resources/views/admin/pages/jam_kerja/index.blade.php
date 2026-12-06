@@ -4,15 +4,12 @@
 
 @section('content')
 
-<!-- Memasukkan Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
+<!-- Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -27,9 +24,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* ==========================================================================
-       2. JAM KERJA BASE STYLES
-       ========================================================================== */
     .saas-jk {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -56,7 +50,6 @@
         box-shadow: none !important;
     }
 
-    /* Form Control Minimalis (Input, Select, dll) */
     .saas-input, .saas-select {
         background-color: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
@@ -228,7 +221,6 @@
         border-top-color: rgba(255, 255, 255, 0.05) !important;
     }
 
-    /* Styling Kompak untuk Pagination Ramping */
     .saas-pagination .pagination { gap: 4px; }
     .saas-pagination .page-item .page-link {
         padding: 6px 12px !important;
@@ -306,9 +298,6 @@
 
 <div class="card shadow-sm border-0">
     </div>
-    
-    
-
     <!-- Header Action Filter Card -->
     <div class="card saas-card mb-4">
         <div class="card-body p-4">
@@ -527,7 +516,6 @@
                 </table>
             </div>
 
-            <!-- Pagination Ramping Kustom (Sesuai Desain Ramping Bebas Berantakan) -->
             <div class="mt-4 d-flex justify-content-center saas-pagination">
                 {{ $jamKerjas->onEachSide(1)->links('pagination::bootstrap-4') }}
             </div>

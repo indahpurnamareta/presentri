@@ -84,20 +84,20 @@ class GuruController extends Controller
         // 1. Buat query dasar untuk user ber-role guru
         $query = User::where('role', 'guru');
 
-        // 2. Filter pencarian nama jika parameter 'search' diisi
+        // 2. Filter pencarian 
         if ($request->filled('search')) {
             $query->where('nama', 'like', '%' . $request->search . '%');
         }
 
-        // 3. Filter berdasarkan 'jenis_gtk' jika disaring spesifik (bukan 'Semua')
+        // 3. Filter berdasarkan 'jenis_gtk' 
         if ($request->filled('jenis_gtk') && $request->jenis_gtk != 'Semua') {
             $query->where('jenis_gtk', $request->jenis_gtk);
         }
 
-        // 4. Ambil data akhir diurutkan alfabetis berdasarkan nama
+        // 4. Ambil data 
         $users = $query->orderBy('nama', 'asc')->get();
 
-        // 5. Render data ke halaman blade PDF dengan orientasi landscape A4
+        // 5. Render data ke halaman blade PDF 
         $pdf = Pdf::loadView('admin.pages.user.pdf', compact('users'))
             ->setPaper('a4', 'landscape');
 

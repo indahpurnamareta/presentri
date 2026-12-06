@@ -20,11 +20,7 @@ use Kreait\Firebase\Messaging\Notification;
 use Kreait\Firebase\Messaging\MessageTarget;
 use Kreait\Firebase\Http\HttpClientOptions;
 
-/*
-|--------------------------------------------------------------------------
-| AUTHENTICATION & TOKEN
-|--------------------------------------------------------------------------
-*/
+
 Route::post('/login', function (Request $request) {
     // Cek username
     $user = User::where('username', $request->username)->first();

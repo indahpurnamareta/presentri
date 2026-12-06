@@ -5,9 +5,6 @@
     <style>
         body { font-family: Arial, sans-serif; font-size: 11px; color: #333; line-height: 1.4; }
         
-        /* ==========================================================================
-           STYLE KOP SURAT RESMI
-           ========================================================================== */
         .kop-surat {
             position: relative;
             width: 100%;
@@ -16,7 +13,7 @@
             margin-bottom: 2px;
         }
         .kop-surat-inner {
-            border-bottom: 1px solid #000; /* Garis tipis ganda bawah kop */
+            border-bottom: 1px solid #000; 
             padding-bottom: 8px;
             text-align: center;
         }
@@ -24,7 +21,7 @@
             position: absolute;
             top: 5px;
             left: 10px;
-            width: 70px; /* Ukuran proporsional logo dinas */
+            width: 70px; 
             height: auto;
         }
         .kop-text h1 {
@@ -51,9 +48,6 @@
             color: #222;
         }
 
-        /* ==========================================================================
-           STYLE KONTEN UTAMA
-           ========================================================================== */
         .judul-rekap {
             text-align: center;
             font-size: 13px;
@@ -63,7 +57,6 @@
             color: #111;
         }
 
-        /* Gaya Blok Informasi Filter Minimalis */
         .filter-info { 
             background-color: #f8fafc; 
             border-left: 3px solid #059669; 
@@ -75,27 +68,22 @@
         .filter-info td { border: none; padding: 2px 8px 2px 0; }
         .filter-title { font-weight: bold; color: #475569; width: 100px; }
         
-        /* Tabel Utama Data */
         table.data-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
         table.data-table th, table.data-table td { border: 1px solid #666; padding: 7px 6px; text-align: left; }
         table.data-table th { background-color: #f1f5f9; font-weight: bold; text-transform: uppercase; font-size: 10px; }
         .text-center { text-align: center; }
         
-        /* Badge Status */
         .badge { padding: 2px 5px; border-radius: 3px; font-weight: bold; font-size: 9.5px; text-transform: uppercase; }
         .disetujui { background-color: #e6f4ea; color: #137333; }
         .pending { background-color: #fef7e0; color: #b06000; }
         .ditolak { background-color: #fce8e6; color: #c5221f; }
         
-        /* Tambahkan ini di dalam tag <style> agar class text-center berfungsi */
-.text-center {
-    text-align: center !important;
-}
-
-/* Opsional: Memastikan teks di dalam td tabel vertikalnya proporsional di tengah */
-.data-table td {
-    vertical-align: middle;
-}
+        .text-center {
+            text-align: center !important;
+        }
+        .data-table td {
+            vertical-align: middle;
+        }
     </style>
 </head>
 <body>

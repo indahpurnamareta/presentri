@@ -16,8 +16,7 @@ class PresensiController extends Controller
     
 private function isHariLibur($date)
     {
-        // Menggunakan model HariLibur yang terhubung dengan database Anda
-        // Mencari apakah tanggal hari ini ada di dalam tabel hari_libur
+
         $liburDinamis = \App\Models\HariLibur::whereDate('tanggal', $date)->first();
     
         if ($liburDinamis) {
@@ -26,8 +25,6 @@ private function isHariLibur($date)
                 'keterangan' => 'Hari Libur: ' . $liburDinamis->keterangan
             ];
         }
-    
-        // Jika tidak terdaftar di tabel hari_libur, maka sistem menganggapnya sebagai hari kerja/kegiatan aktif
         return [
             'is_libur' => false,
             'keterangan' => 'Hari Kerja'
@@ -46,7 +43,7 @@ private function isHariLibur($date)
 
         $today = Carbon::today();
         
-        // CEK DATA LIBUR DARI DATABASE ADMIN
+        // CEK DATA LIBUR DARI DATABASE 
         $cekLibur = $this->isHariLibur($today);
         if ($cekLibur['is_libur']) {
             return response()->json([
@@ -77,7 +74,7 @@ private function isHariLibur($date)
         // GURU BEBAS DARI QR & JARAK JIKA: Sekolah sedang WFH Massal ATAU Guru punya izin personal
         $isIzinKhusus = $isWfhMassal || ($pengajuanAktif && in_array($pengajuanAktif->jenis_pengajuan, ['wfh', 'dinas_luar']));
 
-        // Ambil data default lokasi & QR aktif terlebih dahulu agar database tidak error NOT NULL
+        // Ambil data default lokasi & QR aktif 
         $lokasi = Lokasi::where('status', 'aktif')->first();
         $qr = QrCode::where('status', 'aktif')->first();
 
@@ -137,7 +134,6 @@ private function isHariLibur($date)
             ->first();
 
         if ($cek) {
-            // JIKA RECORD TERNYATA ALPHA
             if (strtolower($cek->status) === 'alpha') {
                 return response()->json([
                     'success' => false,
@@ -192,7 +188,7 @@ private function isHariLibur($date)
             'tanggal' => Carbon::today(),
             'jam_masuk' => $now->format('H:i:s'),
             'jam_keluar' => null,
-            'status' => $statusKehadiran, // Otomatis menyimpan string 'wfh' jika wfh massal aktif
+            'status' => $statusKehadiran, 
             'status_keterlambatan' => $statusKeterlambatan,
             'latitude' => $request->latitude,
             'longitude' => $request->longitude,
@@ -228,8 +224,7 @@ public function presensiPulang(Request $request)
             ]);
         }
         
-        // Presensi pulang HANYA BISA dilakukan jika waktu sekarang >= jam_pulang
-        // =========================================================================
+
         $now = Carbon::now();
         $jamPulangBuka = Carbon::today()->setTimeFromTimeString($jamKerja->jam_pulang);
 
@@ -369,18 +364,17 @@ public function statusHariIni($id_user)
         $tglSelesai = Carbon::parse($pengajuan->tanggal_selesai)->format('d M Y');
         $stringTanggal = ($tglMulai == $tglSelesai) ? $tglMulai : "$tglMulai - $tglSelesai";
 
-        // Cek status presensinya untuk memberikan status spesifik
         $isSudahPresensi = ($presensi && $presensi->jam_masuk != null);
         $isSudahSelesai = ($presensi && $presensi->jam_keluar != null);
 
         return response()->json([
-            'status' => $statusSlug, // Tetap 'dinas_luar' atau 'wfh' agar Badge Flutter SELALU MUNCUL!
+            'status' => $statusSlug, 
             'text' => ucwords(str_replace('_', ' ', $statusSlug)),
             'tanggal' => $stringTanggal,
             'keterangan' => $pengajuan->alasan ?? 'Penugasan ' . strtoupper($statusSlug),
             'bukti_file' => $pengajuan->bukti_file ?? $pengajuan->file ?? null,
             
-            // Tambahkan info status presensinya agar Flutter tahu dia sudah klik presensi atau belum
+    
             'is_sudah_masuk' => $isSudahPresensi,
             'is_sudah_selesai' => $isSudahSelesai,
             'jam_masuk' => $presensi ? $presensi->jam_masuk : null,
@@ -389,10 +383,6 @@ public function statusHariIni($id_user)
     }
 
     if ($presensi) {
-        // =========================================================================
-        // TAMBAHAN PROTEKSI FITUR AUTO-ALPHA:
-        // Jika statusnya terdeteksi 'alpha' dari sistem, jangan baca sebagai 'masuk'.
-        // =========================================================================
         if (strtolower($presensi->status) === 'alpha') {
             return response()->json([
                 'status' => 'alpha',
@@ -412,7 +402,7 @@ public function statusHariIni($id_user)
         ]);
     }
 
-    // 3. JIKA BELUM PRESENSI, BARU CEK PENGAJUAN IZIN KHUSUS / LAYANAN DISPENSASI INDIVIDU
+    // 3. CEK PENGAJUAN IZIN KHUSUS / LAYANAN DISPENSASI INDIVIDU
     $pengajuan = Pengajuan::where('id_user', $id_user)
         ->whereDate('tanggal_mulai', '<=', $today)
         ->whereDate('tanggal_selesai', '>=', $today)
@@ -483,7 +473,6 @@ public function riwayatPresensi($id_user)
 
             if ($presensiEksis) {
                 // Jika SUDAH presensi (misal presensi Dinas Luar/WFH via app):
-                // Cukup tempelkan file bukti_file nya ke record presensi tersebut
                 $presensiEksis->bukti_file = $pengajuan->bukti_file ?? $pengajuan->file ?? null;
             } else {
                 // Jika BELUM presensi:
@@ -560,30 +549,25 @@ public function riwayatPresensi($id_user)
                 ]);
             }
 
-            // Ambil data default lokasi & QR aktif agar database tidak melempar error 'NOT NULL constraints'
+            // Ambil data default lokasi & QR aktif 
             $lokasi = Lokasi::where('status', 'aktif')->first();
             $qr = QrCode::where('status', 'aktif')->first();
 
-            // 3. Masukkan langsung records ke tabel presensi sebagai 'dinas_luar' yang sah
+            // 3. Masukkan langsung records 
             $dinasLuar = Presensi::create([
                 'id_user' => $request->id_user,
-                'id_lokasi' => $lokasi ? $lokasi->id_lokasi : null, // Ambil ID default penjamin relasi database
-                'id_qr' => $qr ? $qr->id_qr : null,                 // Ambil ID default penjamin relasi database
+                'id_lokasi' => $lokasi ? $lokasi->id_lokasi : null, 
+                'id_qr' => $qr ? $qr->id_qr : null,                 
                 'tanggal' => $today,
                 'jam_masuk' => Carbon::now()->format('H:i:s'),
                 'jam_keluar' => null, 
-                'status' => 'dinas_luar', 
-                
-                // Samakan string value 'tepat_waktu' dengan fungsi presensiMasuk Anda (menggunakan snake_case)
-                'status_keterlambatan' => 'tepat_waktu', 
-                
+                'status' => 'dinas_luar',
+                'status_keterlambatan' => 'tepat_waktu',    
                 'latitude' => $request->latitude ?? '0.0',
                 'longitude' => $request->longitude ?? '0.0',
                 'jarak' => 0,
                 'keterangan' => 'Presensi Dinas Luar',
                 
-                // Jika tabel presensi Anda memiliki kolom khusus penyimpan path gambar/foto, aktifkan baris ini:
-                // 'foto' => $pathFotoDb
             ]);
 
             return response()->json([
@@ -593,7 +577,6 @@ public function riwayatPresensi($id_user)
             ]);
 
         } catch (\Exception $e) {
-            // PENGAMAN UTAMA: Jika ada error internal PHP/Database, paksa kirim JSON agar Flutter tidak menerima HTML
             return response()->json([
                 'success' => false,
                 'message' => 'Terjadi kesalahan internal server Laravel.',
@@ -604,11 +587,9 @@ public function riwayatPresensi($id_user)
 
 public function downloadSuratTugas($filename)
 {
-    // Path folder tempat surat tugas disimpan di server
     $filePath = base_path('../uploads/pengajuan/' . $filename);
 
     if (file_exists($filePath)) {
-        // Response 'download' memaksa browser/HP untuk mengunduh berkas, bukan sekadar preview
         return response()->download($filePath, $filename, [
             'Content-Type' => 'application/pdf',
         ]);
@@ -668,30 +649,25 @@ public function presensiWfh(Request $request)
                 ]);
             }
 
-            // Ambil data default lokasi & QR aktif agar database tidak melempar error 'NOT NULL constraints'
+            // Ambil data default lokasi & QR aktif 
             $lokasi = Lokasi::where('status', 'aktif')->first();
             $qr = QrCode::where('status', 'aktif')->first();
 
-            // 3. Masukkan langsung records ke tabel presensi sebagai 'wfh' yang sah
+            // 3. Masukkan langsung records 
             $wfh = Presensi::create([
                 'id_user' => $request->id_user,
-                'id_lokasi' => $lokasi ? $lokasi->id_lokasi : null, // Ambil ID default penjamin relasi database
-                'id_qr' => $qr ? $qr->id_qr : null,                 // Ambil ID default penjamin relasi database
+                'id_lokasi' => $lokasi ? $lokasi->id_lokasi : null, 
+                'id_qr' => $qr ? $qr->id_qr : null,                 
                 'tanggal' => $today,
                 'jam_masuk' => Carbon::now()->format('H:i:s'),
                 'jam_keluar' => null, 
                 'status' => 'wfh', 
-                
-                // Samakan string value 'tepat_waktu' dengan fungsi presensiMasuk Anda (menggunakan snake_case)
-                'status_keterlambatan' => 'tepat_waktu', 
-                
+                'status_keterlambatan' => 'tepat_waktu',                 
                 'latitude' => $request->latitude ?? '0.0',
                 'longitude' => $request->longitude ?? '0.0',
                 'jarak' => 0,
                 'keterangan' => 'Presensi WFH',
-                
-                // Jika tabel presensi Anda memiliki kolom khusus penyimpan path gambar/foto, aktifkan baris ini:
-                // 'foto' => $pathFotoDb
+
             ]);
 
             return response()->json([
@@ -701,7 +677,6 @@ public function presensiWfh(Request $request)
             ]);
 
         } catch (\Exception $e) {
-            // PENGAMAN UTAMA: Jika ada error internal PHP/Database, paksa kirim JSON agar Flutter tidak menerima HTML
             return response()->json([
                 'success' => false,
                 'message' => 'Terjadi kesalahan internal server Laravel.',

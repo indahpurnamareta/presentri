@@ -11,9 +11,6 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -28,9 +25,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* ==========================================================================
-       2. REKAP IZIN BASE STYLES
-       ========================================================================== */
     .saas-rekap {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -57,7 +51,6 @@
         box-shadow: none !important;
     }
 
-    /* Form Control Minimalis (Input, Select, dll) */
     .saas-input, .saas-select {
         background-color: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
@@ -164,7 +157,6 @@
     .dark .badge-rejected { background-color: rgba(244, 63, 94, 0.15) !important; color: #fb7185 !important; }
     .dark .badge-pending { background-color: rgba(245, 158, 11, 0.15) !important; color: #fbbf24 !important; }
 
-    /* Badges Jenis Pengajuan (Izin, Sakit, Cuti, Dinas Luar, WFH) */
     .badge-type {
         padding: 0.35rem 0.65rem !important;
         border-radius: 6px !important;
@@ -213,16 +205,11 @@
     color: #ffffff;
     box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);
 }
-/* ==========================================
-   FORCE SHOW SELECT2 SEARCH INPUT (FIX GHAIB)
-   ========================================== */
 
-/* Memaksa Dropdown Select2 tampil di atas Modal Bootstrap */
 .select2-container--open {
     z-index: 99999 !important;
 }
 
-/* Memaksa Kotak Input Search Muncul & Terlihat Denga Jelas */
 .select2-dropdown .select2-search {
     display: block !important;
     padding: 8px !important;
@@ -235,29 +222,27 @@
     height: 38px !important;
     padding: 6px 12px !important;
     font-size: 14px !important;
-    color: #0f172a !important; /* Warna teks ketikan hitam tegas */
-    background-color: #f8fafc !important; /* Background kotak ketikan */
-    border: 1px solid #059669 !important; /* Border hijau emerald */
+    color: #0f172a !important; 
+    background-color: #f8fafc !important; 
+    border: 1px solid #059669 !important; 
     border-radius: 8px !important;
     outline: none !important;
 }
 
-/* Style saat di-click / ketik */
 .select2-dropdown .select2-search .select2-search__field:focus {
     border-color: #047857 !important;
     box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2) !important;
 }
 
-/* Penyesuaian Jika Dalam Mode Dark */
 .dark .select2-dropdown .select2-search {
     background-color: #111c2a !important;
 }
 .dark .select2-dropdown .select2-search .select2-search__field {
-    color: #ffffff !important; /* Teks ketikan putih terang di dark mode */
+    color: #ffffff !important; 
     background-color: #1e293b !important;
     border-color: #334155 !important;
 }
-/* Refinement Tombol Titik 3 (Action Trigger) */
+
 .btn-action-trigger {
     background: transparent !important;
     border: none !important;
@@ -289,7 +274,6 @@
     color: #f8fafc !important;
 }
 
-/* Styling Dropdown Menu Aksi agar Mengambang Sempurna */
 .saas-dropdown-menu {
     border-radius: 12px !important;
     border: 1px solid rgba(0, 0, 0, 0.08) !important;
@@ -797,13 +781,12 @@
     $(document).ready(function() {
         // Inisialisasi Select2
         $('#select2-guru').select2({
-            dropdownParent: $('#modalTambahTugas'), // Kunci utama agar input fokus di dalam modal
+            dropdownParent: $('#modalTambahTugas'), 
             placeholder: "-- Cari atau Pilih Guru --",
             allowClear: true,
             width: '100%'
         });
 
-        // Trik Tambahan: Otomatis Fokus ke Kotak Ketikan begitu dropdown dibuka
         $('#select2-guru').on('select2:open', function (e) {
             document.querySelector('.select2-search__field').focus();
         });

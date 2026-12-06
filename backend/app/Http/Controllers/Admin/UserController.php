@@ -12,9 +12,6 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class UserController extends Controller
 {
-    // =======================
-    // HALAMAN USER
-    // =======================
     public function index(Request $request)
     {
         $query = User::query();
@@ -45,9 +42,7 @@ class UserController extends Controller
         return view('admin.pages.user.index', compact('users'));
     }
 
-    // =======================
     // TAMBAH USER
-    // =======================
     public function store(Request $request)
     {
         $request->validate([
@@ -60,7 +55,6 @@ class UserController extends Controller
             'no_hp' => 'nullable',
         ]);
 
-        // kepala sekolah cuma 1
         if ($request->role == 'kepala_sekolah') {
             $cek = User::where('role', 'kepala_sekolah')->exists();
 
@@ -84,9 +78,7 @@ class UserController extends Controller
         return back()->with('success', 'User berhasil ditambahkan');
     }
 
-    // =======================
     // UPDATE USER
-    // =======================
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
@@ -97,7 +89,6 @@ class UserController extends Controller
             'role' => 'required',
         ]);
 
-        // validasi kepala sekolah
         if ($request->role == 'kepala_sekolah' && User::where('role', 'kepala_sekolah')->where('id_user', '!=', $id)->exists()) {
             return back()->with('error', 'Kepala sekolah hanya boleh 1 akun');
         }
@@ -112,15 +103,13 @@ class UserController extends Controller
             'no_hp' => $request->no_hp,
             'status_akun' => $request->status_akun,
         ];
-        
-        // Jika role guru/GTK, simpan jenis_gtk, jika bukan guru maka set null
+
         if ($request->role == 'guru') {
             $data['jenis_gtk'] = $request->jenis_gtk ?? 'Guru';
         } else {
             $data['jenis_gtk'] = null;
         }
 
-        // kalau password diisi
         if ($request->password) {
             $data['password'] = Hash::make($request->password);
         }
@@ -130,9 +119,7 @@ class UserController extends Controller
         return back()->with('success', 'User berhasil diupdate');
     }
 
-    // =======================
     // HAPUS USER
-    // =======================
     public function delete($id)
     {
         User::findOrFail($id)->delete();
@@ -140,9 +127,7 @@ class UserController extends Controller
         return back()->with('success', 'User berhasil dihapus');
     }
 
-    // =======================
     // RESET DEVICE
-    // =======================
     public function resetDevice($id)
     {
         $user = User::findOrFail($id);
@@ -152,15 +137,11 @@ class UserController extends Controller
         return back()->with('success', 'Perangkat ' . $user->nama . ' berhasil direset');
     }
 
-    // =======================
     // DOWNLOAD PDF
-    // =======================
     public function downloadPdf(Request $request)
     {
-        // 1. Ambil query data user seperti pada fungsi index()
         $query = User::query();
 
-        // Logika Search (Sama persis dengan index)
         if ($request->search) {
             $query->where(function ($q) use ($request) {
                 $q->where('nama', 'like', '%' . $request->search . '%')
@@ -168,7 +149,6 @@ class UserController extends Controller
             });
         }
 
-        // Logika Filter Role & GTK (Sama persis dengan index)
         if ($request->role == 'guru') {
             $query->where('role', 'guru')->where('jenis_gtk', 'Guru');
         } elseif ($request->role == 'tenaga') {
@@ -177,14 +157,11 @@ class UserController extends Controller
             $query->where('role', $request->role);
         }
 
-        // 2. Ambil data user yang sudah terfilter
         $users = $query->latest()->get();
 
-        // 3. Render ke view blade PDF yang sudah kita buat sebelumnya
         $pdf = Pdf::loadView('admin.pages.user.pdf', compact('users'))
-            ->setPaper('a4', 'portrait'); // Set ukuran kertas A4 Tegak
+            ->setPaper('a4', 'portrait'); 
 
-        // 4. Unduh file dengan nama yang dinamis
         return $pdf->download('Rekap_Data_User_GTK_' . date('d-m-Y') . '.pdf');
     }
 

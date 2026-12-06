@@ -9,9 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -26,9 +23,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* ==========================================================================
-       2. REKAP IZIN BASE STYLES
-       ========================================================================== */
     .saas-rekap {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -55,7 +49,6 @@
         box-shadow: none !important;
     }
 
-    /* Form Control Minimalis (Input, Select, dll) */
     .saas-input, .saas-select {
         background-color: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
@@ -86,7 +79,6 @@
         box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15) !important;
     }
 
-    /* Tombol Aksi */
     .btn-search-emerald {
         background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
         border: none !important;
@@ -136,7 +128,6 @@
     .dark .badge-rejected { background-color: rgba(244, 63, 94, 0.15) !important; color: #fb7185 !important; }
     .dark .badge-pending { background-color: rgba(245, 158, 11, 0.15) !important; color: #fbbf24 !important; }
 
-    /* Badges Jenis Pengajuan (Izin, Sakit, Cuti, Dinas Luar, WFH) */
     .badge-type {
         padding: 0.35rem 0.65rem !important;
         border-radius: 6px !important;
@@ -186,7 +177,6 @@
     box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.2);
 }
 
-/* Refinement Tombol Titik 3 (Action Trigger) */
 .btn-action-trigger {
     background: transparent !important;
     border: none !important;
@@ -218,7 +208,6 @@
     color: #f8fafc !important;
 }
 
-/* Styling Dropdown Menu Aksi agar Mengambang Sempurna */
 .saas-dropdown-menu {
     border-radius: 12px !important;
     border: 1px solid rgba(0, 0, 0, 0.08) !important;

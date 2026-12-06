@@ -32,13 +32,11 @@ class LokasiController extends Controller
             'latitude' => 'required',
             'longitude' => 'required',
             'radius' => 'required|numeric',
-            'status' => 'required|in:aktif,nonaktif', // Validasi diperketat biar aman
+            'status' => 'required|in:aktif,nonaktif', 
         ]);
 
-        // Membungkus dengan DB::transaction agar data konsisten
         DB::transaction(function () use ($request) {
             
-            // JIKA lokasi baru diset AKTIF, ubah semua lokasi yang 'aktif' saat ini menjadi 'nonaktif'
             if ($request->status == 'aktif') {
                 Lokasi::where('status', 'aktif')->update(['status' => 'nonaktif']);
             }
@@ -73,7 +71,6 @@ class LokasiController extends Controller
 
         DB::transaction(function () use ($request, $lokasi) {
             
-            // JIKA status diubah menjadi AKTIF, matikan lokasi aktif lainnya
             if ($request->status == 'aktif') {
                 Lokasi::where('status', 'aktif')
                     ->where($lokasi->getKeyName(), '!=', $lokasi->getKey()) // Mengabaikan lokasi yang sedang di-edit saat ini

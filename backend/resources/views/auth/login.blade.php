@@ -14,7 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script>
-    // Konfigurasi Kustom Tailwind untuk Aksen Emerald & Teal
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -39,7 +38,6 @@
   </script>
 
   <style>
-    /* Animasi Lembut Saat Membuka Halaman */
     @keyframes fadeSlide {
       from {
         opacity: 0;
@@ -57,7 +55,6 @@
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-[#0b111e] flex items-center justify-center px-4 relative overflow-hidden transition-colors duration-300">
 
-  <!-- Hiasan Dekoratif Latar Belakang (Aksen Lensa Cahaya Hijau Lembut) -->
   <div class="absolute -top-40 -right-40 w-96 height-96 bg-brand-500/10 dark:bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute -bottom-40 -left-40 w-96 height-96 bg-brand-teal/10 dark:bg-brand-teal/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -67,14 +64,13 @@
     <!-- Logo & Tajuk Utama -->
     <div class="text-center mb-8">
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-500 to-brand-teal text-white shadow-lg shadow-brand-500/25 mb-4 transform hover:scale-105 transition-transform duration-300 relative">
-        <!-- Logo Presentri: Presisi QR Code & Toga Icon (Sesuai Desain Utama) -->
         <i class="fas fa-qrcode text-3xl"></i>
       </div>
       <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Selamat Datang di <span class="bg-gradient-to-r from-brand-500 to-brand-teal bg-clip-text text-transparent">Presentri</span></h2>
       <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1">Masuk untuk melanjutkan ke dashboard</p>
     </div>
 
-    <!-- Alert Kesalahan/Error Kustom Premium -->
+    <!-- Alert Kesalahan/Error Kustom  -->
     @if (session('error'))
       <div class="flex items-center gap-3 bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30 text-rose-700 dark:text-rose-400 p-4 rounded-2xl mb-6 text-sm font-semibold transition-all">
         <i class="fas fa-exclamation-circle text-base"></i>
@@ -102,7 +98,7 @@
         </div>
       </div>
 
-      <!-- Password Input dengan Integrasi Reveal Sederhana -->
+
       <div>
         <div class="flex justify-between items-center mb-2">
           <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Kata Sandi</label>
@@ -128,7 +124,7 @@
         </div>
       </div>
 
-      <!-- Tombol Masuk Bertema Gradasi Emerald-Teal -->
+      <!-- Tombol Masuk -->
       <button 
         type="submit" 
         class="w-full h-12 bg-gradient-to-r from-brand-500 to-brand-teal hover:from-brand-600 hover:to-brand-700 text-white rounded-2xl font-bold text-sm shadow-md hover:shadow-lg hover:shadow-brand-500/20 hover:-translate-y-0.5 active:translate-y-0 active:shadow-md transition-all duration-200 flex items-center justify-center gap-2"
@@ -138,14 +134,10 @@
       </button>
     </form>
 
-   <!-- Opsi Registrasi Bawah Kustom -->
-   <!--  <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800/80 text-center text-sm text-slate-500 dark:text-slate-400 font-semibold">-->
-    <!--   Belum memiliki akun terdaftar? -->
-     <!--  <a href="{{ url('/register') }}" class="text-brand-500 hover:text-brand-600 dark:hover:text-brand-400 hover:underline font-bold ml-1">Hubungi Administrator</a>-->
-     <!--</div>-->
+
   </div>
 
-  <!-- JavaScript Sederhana untuk Sembunyikan/Tampilkan Sandi -->
+  <!-- Sembunyikan/Tampilkan Sandi -->
   <script>
     function togglePasswordVisibility() {
       const passwordInput = document.getElementById('password');

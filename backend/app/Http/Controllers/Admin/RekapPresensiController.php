@@ -15,9 +15,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class RekapPresensiController extends Controller
 {
-    /**
-     * Fungsi Helper untuk menyatukan data Presensi riil dan Pengajuan Perizinan via SQL UNION
-     */
+   
     private function buildRekapQuery(Request $request)
     {
         // --- PENENTUAN RENTANG TANGGAL UTAMA ---
@@ -38,7 +36,7 @@ class RekapPresensiController extends Controller
             }
         }
 
-        // 1. Query Utama dari tabel Presensi (Sekarang SUDAH termasuk data 'alpha' riil dari sistem otomatis)
+        // 1. Query Utama dari tabel Presensi 
         $queryPresensi = DB::table('presensi')
             ->select(
                 'id_user',
@@ -51,7 +49,7 @@ class RekapPresensiController extends Controller
                 'updated_at'
             );
 
-        // 2. Query Kedua dari tabel Pengajuan (Untuk Izin, Sakit, Cuti resmi)
+        // 2. Query Kedua dari tabel Pengajuan 
         $queryPengajuan = DB::table('pengajuan')
             ->whereNotIn('jenis_pengajuan', ['dinas_luar', 'wfh'])
             ->where('status', 'disetujui') 
@@ -117,7 +115,6 @@ class RekapPresensiController extends Controller
             $queryPengajuan->whereRaw('0 = 1');
         }
 
-        // --- GABUNGKAN SEGMEN DENGAN UNION ALL (Sekaruh hanya 2 query, jauh lebih cepat!) ---
         $combinedQuery = $queryPresensi->unionAll($queryPengajuan);
 
         return DB::table(DB::raw("({$combinedQuery->toSql()}) as rekap"))
@@ -128,10 +125,7 @@ class RekapPresensiController extends Controller
     {
         $query = $this->buildRekapQuery($request);
         
-        // Ambil data dengan Pagination teratur (10 data per halaman agar rapi saat sidang)
         $rawPresensis = $query->orderBy('updated_at', 'desc')->paginate(10);
-
-        // Transformasikan hasil agar relasi model User tetap bisa dipanggil di Blade via $presensi->user
         $presensis = $rawPresensis->through(function ($item) {
             $item->user = User::find($item->id_user);
 

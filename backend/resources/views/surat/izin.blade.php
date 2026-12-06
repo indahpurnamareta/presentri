@@ -5,24 +5,22 @@
     <title>Surat Izin Resmi - SMAN 3 Padang</title>
     <style>
         body { 
-            font-family: "Times New Roman", Times, serif; /* Font standar tata naskah dinas instansi pemerintah */
+            font-family: "Times New Roman", Times, serif; 
             font-size: 12pt; 
             color: #000; 
             line-height: 1.5; 
             margin: 0.5cm 1cm 1cm 1cm;
         }
         
-        /* ==========================================================================
-           STYLE KOP SURAT DINAS RESMI (STANDAR PEMPROV SUMBAR)
-           ========================================================================= */
+
         .kop-table {
             width: 100%;
             border-collapse: collapse;
-            border-bottom: 4px solid #000; /* Garis tebal utama kop */
+            border-bottom: 4px solid #000; 
             margin-bottom: 2px;
         }
         .kop-border-thin {
-            border-bottom: 1px solid #000; /* Garis tipis ganda kop */
+            border-bottom: 1px solid #000; 
             margin-bottom: 25px;
             font-size: 1px;
             line-height: 1px;
@@ -41,7 +39,7 @@
             width: 85%;
             text-align: center;
             vertical-align: middle;
-            padding-right: 40px; /* Menyeimbangkan posisi teks karena logo di kiri */
+            padding-right: 40px; 
             padding-bottom: 10px;
         }
         .text-td h1 {
@@ -66,9 +64,6 @@
             font-style: normal;
         }
 
-        /* ==========================================================================
-           STYLE STRUKTUR NASKAH SURAT DINAS
-           ========================================================================= */
         .judul-surat-container {
             text-align: center;
             margin-top: 15px;
@@ -89,10 +84,9 @@
         .paragraf {
             text-align: justify;
             margin-bottom: 15px;
-            text-indent: 40px; /* Lekukan paragraf resmi dinas */
+            text-indent: 40px; 
         }
         
-        /* Tabel Informasi Pegawai */
         table.info-table {
             width: 90%;
             margin-top: 15px;
@@ -120,8 +114,7 @@
             margin-left: 40px;
             font-size: 11pt;
         }
-        
-        /* Blok Tanda Tangan */
+        /
         .ttd-container {
             width: 100%;
             margin-top: 50px;
@@ -129,7 +122,7 @@
         .ttd-box {
             float: right;
             width: 260px;
-            text-align: left; /* TTD Dinas biasanya rata kiri di dalam box kanan */
+            text-align: left; 
         }
         .clear {
             clear: both;

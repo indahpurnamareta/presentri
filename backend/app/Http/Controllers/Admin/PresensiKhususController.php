@@ -22,22 +22,20 @@ class PresensiKhususController extends Controller
 {
     $query = Pengajuan::with('user');
 
-    // Hanya tampilkan WFH & Dinas Luar
+    
     $query->whereIn('jenis_pengajuan', [
         'wfh',
         'dinas_luar'
     ]);
 
-// 1. FILTER NAMA PEGAWAI (INTEGRASI DENGAN KATEGORI PEGAWAI)
-// Kita buat logic whereHas ke tabel users untuk menangani search, role, dan jenis_gtk sekaligus
-    if ($request->search || $request->role) {
+   if ($request->search || $request->role) {
         $query->whereHas('user', function ($q) use ($request) {
-            // Jika ada pencarian nama
+            
             if ($request->search) {
                 $q->where('nama', 'like', '%' . $request->search . '%');
             }
 
-            // Jika ada filter kategori pegawai (Logika Guru & Tenaga Kependidikan)
+          
             if ($request->role == 'guru') {
                 $q->where('role', 'guru')->where('jenis_gtk', 'Guru');
             } 
@@ -53,17 +51,15 @@ class PresensiKhususController extends Controller
         });
     }
 
-    // 2. FILTER STATUS PERIZINAN (disetujui, ditolak, pending)
     if ($request->status) {
         $query->where('status', $request->status);
     }
 
-    // 3. FILTER JENIS PENGAJUAN (izin, sakit, cuti, dll)
+ 
     if ($request->jenis) {
         $query->where('jenis_pengajuan', $request->jenis);
     }
 
-    // 4. OTOMATISASI FILTER SEMESTER (BERDASARKAN TANGGAL AKADEMIK)
     $tanggalAwal = $request->tanggal_awal;
     $tanggalAkhir = $request->tanggal_akhir;
 
@@ -84,7 +80,6 @@ class PresensiKhususController extends Controller
         }
     }
 
-    // 5. EKSEKUSI FILTER TANGGAL (BAIK DARI MANUAL ATAU DROP-DOWN SEMESTER)
     if ($tanggalAwal && $tanggalAkhir) {
         $query->where(function($q) use ($tanggalAwal, $tanggalAkhir) {
             $q->whereBetween('tanggal_mulai', [$tanggalAwal, $tanggalAkhir])
@@ -108,7 +103,6 @@ class PresensiKhususController extends Controller
     );
 }
 
-// FUNGSI BARU: Entri Tugas Dinas Luar & WFH oleh Tim Kurikulum
 public function store(Request $request)
     {
         $request->validate([
@@ -122,7 +116,6 @@ public function store(Request $request)
 
         $namaFileSurat = null;
             // PATH ADJUSTMENT UNTUK HOSTING CPANEL
-            // base_path() mengarah ke folder 'presentri'. Menggunakan '../' akan membuatnya keluar satu tingkat ke 'public_html'
             $publicHtmlPath = base_path('../');
 
             // 1. PROSES UPLOAD BUKTI FILE (DOKUMEN LAMPIRAN)
@@ -153,12 +146,10 @@ public function store(Request $request)
             'catatan_verifikasi' => 'Diinput langsung oleh Tim Kurikulum'
         ]);
         
-        // ==================== LOGIKA NOTIFIKASI STORE KEPSEK ====================
         $user = User::find($request->id_user);
         $namaPegawai = $user ? $user->nama : 'Pegawai';
-        // Rapikan format Teks Dinas Luar / WFH
         $jenisTeks = str_replace('_', ' ', $request->jenis_pengajuan);
-        $jenisTeks = ucwords($jenisTeks); // "Dinas Luar" atau "Wfh"
+        $jenisTeks = ucwords($jenisTeks); /
         
         $kepsek = User::where('role', 'kepala_sekolah')->first();
         
@@ -186,7 +177,6 @@ public function store(Request $request)
                 );
             }
         }
-        // ================================================================
 
         return redirect()->back()->with('success', 'Penugasan Guru berhasil diaktifkan sistem.');
     }
@@ -232,7 +222,6 @@ public function update(Request $request, $id)
             'catatan_verifikasi' => 'Diubah oleh Admin/Kurikulum'
         ]);
         
-        // ==================== LOGIKA NOTIFIKASI UPDATE KEPSEK ====================
         $user = $pengajuan->user;
         $namaPegawai = $user ? $user->nama : 'Pegawai';
         $jenisTeks = ucwords(str_replace('_', ' ', $request->jenis_pengajuan));
@@ -263,7 +252,6 @@ public function update(Request $request, $id)
                 );
             }
         }
-        // ================================================================
 
         return redirect()->back()->with('success', 'Data penugasan khusus berhasil diperbarui.');
     }
@@ -287,7 +275,6 @@ public function update(Request $request, $id)
         }
 
         $pengajuan->delete();
-      // ==================== LOGIKA NOTIFIKASI DESTROY KEPSEK ====================
         $kepsek = User::where('role', 'kepala_sekolah')->first();
     
         if ($kepsek) {
@@ -311,7 +298,6 @@ public function update(Request $request, $id)
                 );
             }
         }
-        // ================================================================
 
         return redirect()->back()->with('success', 'Data penugasan khusus berhasil dihapus.');
     }
@@ -331,7 +317,6 @@ public function update(Request $request, $id)
         }
 
         if ($request->jenis) {
-            // Disesuaikan dengan nama kolom asli: jenis_pengajuan
             $query->where('jenis_pengajuan', $request->jenis);
         }
 

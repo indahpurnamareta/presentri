@@ -50,7 +50,6 @@
                   box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Pattern Background - Clean & Professional Grid */
     .bg-pattern {
         background-color: #faf9fc;
         background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);

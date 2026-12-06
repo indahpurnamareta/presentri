@@ -4,7 +4,7 @@
 
 @section('content')
 
-<!-- Memasukkan Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
+<!--  Google Font "Plus Jakarta Sans" & Icon Tambahan jika belum ada -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,9 +12,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 
 <style>
-    /* ==========================================================================
-       1. FORCE OVERRIDE PARENT LAYOUT (PENTING: Memaksa Layout Bawaan Menjadi Gelap)
-       ========================================================================== */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -29,9 +26,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* ==========================================================================
-       2. DATA LOKASI BASE STYLES
-       ========================================================================== */
     .saas-lokasi {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -58,7 +52,6 @@
         box-shadow: none !important;
     }
 
-    /* Form Control Minimalis (Input, Select, dll) */
     .saas-input, .saas-select {
         background-color: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
@@ -635,7 +628,6 @@ document.addEventListener("DOMContentLoaded", function () {
         var currentLat = parseFloat(latInput.value) || -0.947083;
         var currentLng = parseFloat(lngInput.value) || 100.417181;
 
-        // Inisialisasi map jika belum dibuat
         if (!editMaps[idLokasi]) {
             var mapContainer = document.getElementById('mapEdit' + idLokasi);
 
@@ -644,10 +636,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 attribution: '&copy; OpenStreetMap contributors'
             }).addTo(editMaps[idLokasi]);
 
-            // Buat marker awal berdasarkan data database
             editMarkers[idLokasi] = L.marker([currentLat, currentLng]).addTo(editMaps[idLokasi]);
 
-            // Handler klik peta pada modal edit
             editMaps[idLokasi].on('click', function (e) {
                 var lat = e.latlng.lat;
                 var lng = e.latlng.lng;
@@ -663,14 +653,13 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
-        // Perbarui tampilan ukuran peta agar tidak patah/abu-abu
         setTimeout(function () {
             editMaps[idLokasi].invalidateSize();
             editMaps[idLokasi].setView([currentLat, currentLng], 17);
         }, 250);
     });
 
-    // Handler Tombol "Gunakan Lokasi Saya" pada Modal Edit
+    // Handler "Gunakan Lokasi Saya" pada Modal Edit
     $(document).on('click', '.btn-lokasi-saya-edit', function () {
         var idLokasi = $(this).data('id');
         if (navigator.geolocation) {

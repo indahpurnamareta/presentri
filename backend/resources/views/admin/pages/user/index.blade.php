@@ -8,9 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* ================================
-       FORCE DARK LAYOUT
-    ================================ */
     html.dark body,
     html.dark #wrapper,
     html.dark #content-wrapper,
@@ -21,9 +18,6 @@
         color: #fff !important;
     }
 
-    /* ================================
-       BASE
-    ================================ */
     .saas-user {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         background: #f8fafc;
@@ -32,9 +26,6 @@
         background: #0b111e !important;
     }
 
-    /* ================================
-       CARD
-    ================================ */
     .saas-card {
         background: #fff;
         border-radius: 20px !important;
@@ -47,9 +38,6 @@
         box-shadow: none !important;
     }
 
-    /* ================================
-       INPUT
-    ================================ */
     .saas-input,
     .saas-select {
         background: #f8fafc !important;
@@ -72,9 +60,6 @@
         color: #fff !important;
     }
 
-    /* ================================
-       BUTTON
-    ================================ */
     .btn-emerald {
         background: linear-gradient(135deg, #059669, #10b981) !important;
         border: none !important;
@@ -94,12 +79,6 @@
         color: #fff;
     }
     
-
- 
-
-    /* ================================
-       BADGE
-    ================================ */
     .badge-custom {
         padding: 7px 12px;
         border-radius: 10px;
@@ -133,9 +112,6 @@
         color: #64748b;
     }
 
-    /* ================================
-       ACTION BUTTON
-    ================================ */
     .btn-action-trigger {
         width: 36px;
         height: 36px;
@@ -156,7 +132,6 @@
         color: #94a3b8;
     }
 
-    /* DROPDOWN */
     .saas-dropdown-menu {
         border: none !important;
         border-radius: 14px !important;
@@ -176,7 +151,6 @@
     .saas-dropdown-menu .dropdown-item:hover {
         background: #f8fafc !important;
     }
-    /* DARK DROPDOWN */
     .dark .saas-dropdown-menu {
         background: #111c2a !important;
     }
@@ -187,7 +161,6 @@
         background: #1e293b !important;
     }
 
-    /* ALERT */
     .saas-alert {
         border: none !important;
         border-radius: 14px !important;
@@ -203,9 +176,6 @@
         background: rgba(244,63,94,.08) !important;
         color: #f43f5e !important;
     }
-
- 
-
        .btn-pdf-rose {
         background-color: #fff1f2 !important;
         border: 1px solid #fecdd3 !important;
@@ -432,7 +402,6 @@
 <span class="text-dark">
 
 @if($user->role == 'guru')
-
 {{
 
 $user->jenis_gtk
@@ -872,7 +841,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // Jalankan saat load & saat event change
+
         toggleEditGtk();
         select.addEventListener('change', toggleEditGtk);
     });

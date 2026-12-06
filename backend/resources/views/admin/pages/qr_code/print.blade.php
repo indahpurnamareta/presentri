@@ -15,11 +15,10 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            -webkit-print-color-adjust: exact; /* Memaksa printer mencetak background warna */
+            -webkit-print-color-adjust: exact; 
             print-color-adjust: exact;
         }
 
-        /* Container Plakat / Card */
         .card {
             background-color: #ffffff;
             border: 2px solid #e2e8f0;
@@ -33,7 +32,6 @@
             overflow: hidden;
         }
 
-        /* Aksen Dekorasi Top Bar Premium khas Aplikasi Presentri */
         .card::before {
             content: "";
             position: absolute;
@@ -41,10 +39,9 @@
             left: 0;
             right: 0;
             height: 10px;
-            background: linear-gradient(90deg, #059669, #10b981); /* Warna Hijau Emerald Khas Aplikasi */
+            background: linear-gradient(90deg, #059669, #10b981); 
         }
 
-        /* Nama QR / Judul Utama */
         h2 {
             font-size: 22px;
             font-weight: 700;
@@ -55,7 +52,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Subtitle Instansi Sekolah */
         .subtitle {
             font-size: 13px;
             color: #64748b;
@@ -65,7 +61,6 @@
             letter-spacing: 1px;
         }
 
-        /* Pembungkus QR Code agar memiliki border halus & padding */
         .qr-container {
             background: #ffffff;
             border: 1px solid #f1f5f9;
@@ -76,7 +71,6 @@
             margin-bottom: 25px;
         }
 
-        /* Kode Token di Bawah QR */
         .kode {
             font-family: 'Courier New', Courier, monospace;
             font-size: 15px;
@@ -91,7 +85,6 @@
             border: 1px dashed #cbd5e1;
         }
 
-        /* Petunjuk Tambahan untuk Guru/Pegawai */
         .petunjuk {
             border-top: 1px solid #f1f5f9;
             padding-top: 20px;
@@ -104,16 +97,14 @@
             color: #059669;
         }
 
-        /* ==========================================================================
-           PENGATURAN KHUSUS SAAT DICETAK KERTAS (PRINT STYLES)
-           ========================================================================== */
+
         @media print {
             body {
                 background-color: #ffffff;
                 padding-top: 0;
             }
             .card {
-                border: 2px solid #059669; /* Memberi border hijau tegas saat dicetak */
+                border: 2px solid #059669; 
                 box-shadow: none;
                 margin: 0 auto;
                 page-break-inside: avoid;
@@ -154,7 +145,6 @@
     </div>
 
     <script>
-        // Otomatis trigger print dialog saat halaman selesai dimuat
         window.onload = function() {
             window.print();
         }

@@ -72,25 +72,21 @@ public function guruBelumPresensi()
     {
         $hariIni = now()->toDateString();
 
-        // [POIN 1 FIX] Hanya ambil ID User yang SUDAH PRESENSI HADIR (Hadir, Masuk, Selesai)
-        // Jadi user yang berstatus 'alpha' di tabel presensi TIDAK TERMASUK di sini (alias tetap dianggap BELUM PRESENSI)
         $userSudahHadir = Presensi::whereDate('tanggal', $hariIni)
             ->whereIn('status', ['hadir', 'masuk', 'selesai'])
             ->pluck('id_user')
             ->toArray();
 
-        // Ambil ID User yang PUNYA PENGAJUAN DISETUJUI hari ini (Izin, Sakit, Cuti, Dinas Luar, WFH)
+    
         $userPunyaPengajuan = Pengajuan::where('status', 'disetujui')
             ->whereDate('tanggal_mulai', '<=', $hariIni)
             ->whereDate('tanggal_selesai', '>=', $hariIni)
             ->pluck('id_user')
             ->toArray();
 
-        // Gabungkan ID user yang dianggap "Sudah Beres" (Hadir Sah atau Ada Perizinan Sah)
+       
         $excludedUserIds = array_unique(array_merge($userSudahHadir, $userPunyaPengajuan));
 
-        // Ambil Guru, TK & Kepsek yang TIDAK ada di daftar "Sudah Beres"
-        // (Berarti yang BELUM PRESENSI sama sekali + yang BERSTATUS ALFA di DB akan MASUK ke daftar ini)
         $guru = User::whereIn('role', ['guru', 'kepala_sekolah'])
             ->whereNotIn('id_user', $excludedUserIds)
             ->select('id_user', 'nama', 'username', 'role')
@@ -101,7 +97,7 @@ public function guruBelumPresensi()
 
 private function buildRekapQuery(Request $request)
 {
-    // 1. AMBIL PARAMETER RENTANG TANGGAL DULU (PENTING UNTUK CALENDER GENERATOR)
+    // 1. AMBIL PARAMETER RENTANG TANGGAL 
     $startDate = $request->start_date;
     $endDate = $request->end_date;
 
@@ -186,7 +182,7 @@ private function buildRekapQuery(Request $request)
     if ($request->filled('keterlambatan')) {
             $kt = strtolower($request->keterlambatan);
             $queryPresensi->where(DB::raw('LOWER(presensi.status_keterlambatan)'), '=', $kt);
-            $queryPengajuan->whereRaw('0 = 1'); // Keterlambatan tidak ada di pengajuan
+            $queryPengajuan->whereRaw('0 = 1'); 
         }
     
     // E. Filter Rentang Waktu / Tanggal Utama
@@ -205,8 +201,6 @@ private function buildRekapQuery(Request $request)
         }
     }
 
-
-    // 6. GABUNGKAN KETIGANYA MENGGUNAKAN UNION ALL
     return $queryPresensi
         ->unionAll($queryPengajuan);
         
@@ -230,22 +224,21 @@ private function buildRekapQuery(Request $request)
                 // Set default url dokumentasi null
                 $urlDokumentasi = null;
 
-                // Ambil status (antisipasi jika data objek berupa huruf besar/kecil)
+                // Ambil status 
                 $statusData = strtolower($item->status);
 
-                // Jika statusnya adalah dinas luar, cari datanya ke tabel pengajuan
                if (in_array($statusData, ['dinas_luar', 'dinas luar', 'wfh'])) {
                 
                 $pengajuan = \App\Models\Pengajuan::where('id_user', $item->id_user)
                     ->whereDate('tanggal_mulai', '<=', $item->tanggal)
                     ->whereDate('tanggal_selesai', '>=', $item->tanggal)
                     ->where(function($q) use ($statusData) {
-                        // Jika status presensinya seputar dinas luar
+        
                         if ($statusData == 'dinas_luar' || $statusData == 'dinas luar') {
                             $q->where('jenis_pengajuan', 'Dinas Luar')
                               ->orWhere('jenis_pengajuan', 'dinas_luar');
                         } 
-                        // Jika status presensinya wfh
+      
                         elseif ($statusData == 'wfh') {
                             $q->where('jenis_pengajuan', 'WFH')
                               ->orWhere('jenis_pengajuan', 'wfh')
@@ -257,7 +250,7 @@ private function buildRekapQuery(Request $request)
 
                 // Ambil gambar jika data pengajuan ditemukan
                 if ($pengajuan) {
-                    // Antisipasi: jika foto_dokumentasi kosong tetapi diunggah di bukti_file
+                    
                     $namaFileGambar = $pengajuan->foto_dokumentasi ?? $pengajuan->bukti_file;
                     $folder = $pengajuan->foto_dokumentasi ? 'dokumentasi' : 'pengajuan';
 
@@ -267,7 +260,7 @@ private function buildRekapQuery(Request $request)
                 }
             }
 
-                // WAJIB RETURN BENTUK ARRAY MURNI SEPERTI INI AGAR DIJAMIN MASUK KE JSON
+              
                 return [
                     'id_user'              => $item->id_user,
                     'tanggal'              => $item->tanggal,
@@ -275,7 +268,7 @@ private function buildRekapQuery(Request $request)
                     'jam_keluar'           => $item->jam_keluar,
                     'status'               => $item->status,
                     'status_keterlambatan' => $item->status_keterlambatan ?? '',
-                    'url_dokumentasi'      => $urlDokumentasi, // Ini nama key di Laravel
+                    'url_dokumentasi'      => $urlDokumentasi, 
                     'user' => $user ? [
                         'nama'           => $user->nama,
                         'jenis_gtk'      => $user->jenis_gtk,
@@ -284,7 +277,7 @@ private function buildRekapQuery(Request $request)
                 ];
             });
 
-            // Kembalikan hasil array murni ke JSON Flutter
+           
             return response()->json($presensis, 200);
 
         } catch (\Exception $e) {

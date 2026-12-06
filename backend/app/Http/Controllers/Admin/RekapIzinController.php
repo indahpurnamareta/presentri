@@ -20,22 +20,17 @@ class RekapIzinController extends Controller
     {
     $query = Pengajuan::with('user');
 
-    // Hanya tampilkan izin, sakit, cuti
     $query->whereIn('jenis_pengajuan', [
         'izin',
         'sakit',
         'cuti'
     ]);
-
-    // 1. FILTER NAMA PEGAWAI 
    
     if ($request->search || $request->role) {
         $query->whereHas('user', function ($q) use ($request) {
-            // Jika ada pencarian nama
             if ($request->search) {
                 $q->where('nama', 'like', '%' . $request->search . '%');
             }
-            // Jika ada filter kategori pegawai (Logika Guru & Tenaga Kependidikan)
             if ($request->role == 'guru') {
                 $q->where('role', 'guru')->where('jenis_gtk', 'Guru');
             } 
@@ -51,38 +46,33 @@ class RekapIzinController extends Controller
         });
     }
 
-    // 2. FILTER STATUS PERIZINAN (disetujui, ditolak, pending)
     if ($request->status) {
         $query->where('status', $request->status);
     }
 
-    // 3. FILTER JENIS PENGAJUAN (izin, sakit, cuti, dll)
     if ($request->jenis) {
         $query->where('jenis_pengajuan', $request->jenis);
     }
 
-    // 4. OTOMATISASI FILTER SEMESTER (BERDASARKAN TANGGAL AKADEMIK)
+    //semester
     $tanggalAwal = $request->tanggal_awal;
     $tanggalAkhir = $request->tanggal_akhir;
 
     if ($request->semester) {
-        // Format value: "2025-ganjil" atau "2026-genap"
         [$tahunMulai, $tipeSemester] = explode('-', $request->semester);
         $tahunMulai = (int)$tahunMulai;
 
         if ($tipeSemester === 'ganjil') {
-            // Ganjil: Juli s/d Desember
             $tanggalAwal = $tahunMulai . '-07-01';
             $tanggalAkhir = $tahunMulai . '-12-31';
         } else {
-            // Genap: Januari s/d Juni tahun berikutnya
             $tahunBesok = $tahunMulai + 1;
             $tanggalAwal = $tahunBesok . '-01-01';
             $tanggalAkhir = $tahunBesok . '-06-30';
         }
     }
 
-    // 5. EKSEKUSI FILTER TANGGAL (BAIK DARI MANUAL ATAU DROP-DOWN SEMESTER)
+    // TANGGAL
     if ($tanggalAwal && $tanggalAkhir) {
         $query->where(function($q) use ($tanggalAwal, $tanggalAkhir) {
             $q->whereBetween('tanggal_mulai', [$tanggalAwal, $tanggalAkhir])
@@ -119,23 +109,19 @@ public function store(Request $request)
         ]);
 
         $namaFileSurat = null;
-            // PATH ADJUSTMENT UNTUK HOSTING CPANEL
            
             $publicHtmlPath = base_path('../');
 
-            // 1. PROSES UPLOAD BUKTI FILE (DOKUMEN LAMPIRAN)
             if ($request->hasFile('bukti_file')) {
                 $file = $request->file('bukti_file');
                 $namaFileSurat = time().'_'.$file->getClientOriginalName();
                 
-                // Menyimpan langsung ke public_html/uploads/pengajuan
                 $file->move(
                     $publicHtmlPath . '/uploads/pengajuan',
                     $namaFileSurat
                 );
             }
 
-        // Ambil ID admin/kurikulum yang sedang login untuk track verifikator
         $adminId = Auth::id(); 
 
        $pengajuan = Pengajuan::create([
@@ -151,18 +137,14 @@ public function store(Request $request)
             'catatan_verifikasi' => 'Diinput langsung oleh Tim Kurikulum'
         ]);
         
-         // ==================== LOGIKA NOTIFIKASI BARU ====================
         $user = User::find($request->id_user);
         $namaPegawai = $user ? $user->nama : 'Pegawai';
-        $jenisTeks = ucfirst($request->jenis_pengajuan); // Membuat huruf depan jadi kapital (contoh: Izin, Sakit, Cuti)
-        
+        $jenisTeks = ucfirst($request->jenis_pengajuan); 
         $kepsek = User::where('role', 'kepala_sekolah')->first();
         
         if ($kepsek) {
-            // Format pesan: "Tim Kurikulum menambahkan data Izin : Ahmad Dahlan"
             $pesanNotif = 'Tim Kurikulum menambahkan data ' . $jenisTeks . ' : ' . $namaPegawai;
         
-            // A. SIMPAN KE DATABASE
             \App\Models\Notifikasi::create([
                 'id_user' => $kepsek->id_user,
                 'judul' => 'Penambahan Data Perizinan',
@@ -170,7 +152,6 @@ public function store(Request $request)
                 'dibaca' => 'belum',
             ]);
         
-            // B. KIRIM PUSH NOTIFICATION FCM REALTIME KE HP KEPSEK
             if (method_exists($this, 'sendFcmNotification')) {
                 $idPengajuan = $pengajuan->id_pengajuan ?? $pengajuan->id;
         
@@ -185,12 +166,10 @@ public function store(Request $request)
                 );
             }
         }
-        // ================================================================
 
         return redirect()->back()->with('success', 'Data perizinan berhasil ditambahkan.');
     }
 
-   // 2. UPDATE IZIN
 public function update(Request $request, $id)
 {
     $pengajuan = Pengajuan::findOrFail($id);
@@ -215,7 +194,6 @@ public function update(Request $request, $id)
     if ($request->hasFile('bukti_file')) {
         $publicHtmlPath = base_path('../');
         
-        // Hapus file lama jika ada
         if ($pengajuan->bukti_file && file_exists($publicHtmlPath . '/uploads/pengajuan/' . $pengajuan->bukti_file)) {
             @unlink($publicHtmlPath . '/uploads/pengajuan/' . $pengajuan->bukti_file);
         }
@@ -228,7 +206,6 @@ public function update(Request $request, $id)
 
     $pengajuan->update($data);
 
-    // ==================== LOGIKA NOTIFIKASI UPDATE KEPSEK ====================
     $user = $pengajuan->user;
     $namaPegawai = $user ? $user->nama : 'Pegawai';
     $jenisTeks = ucfirst($request->jenis_pengajuan);
@@ -238,7 +215,6 @@ public function update(Request $request, $id)
     if ($kepsek) {
         $pesanNotif = 'Tim Kurikulum memperbarui data ' . $jenisTeks . ' : ' . $namaPegawai;
 
-        // A. SIMPAN KE DATABASE LOKAL
         \App\Models\Notifikasi::create([
             'id_user' => $kepsek->id_user,
             'judul' => 'Pembaruan Data Perizinan',
@@ -246,7 +222,6 @@ public function update(Request $request, $id)
             'dibaca' => 'belum',
         ]);
 
-        // B. KIRIM PUSH NOTIFICATION FCM REALTIME
         if (method_exists($this, 'sendFcmNotification')) {
             $idPengajuan = $pengajuan->id_pengajuan ?? $pengajuan->id;
 
@@ -261,22 +236,18 @@ public function update(Request $request, $id)
             );
         }
     }
-    // ================================================================
 
     return redirect()->back()->with('success', 'Data perizinan berhasil diperbarui.');
 }
 
-// 3. HAPUS IZIN
 public function destroy($id)
 {
     $pengajuan = Pengajuan::findOrFail($id);
-    
-    // Simpan info data sebelum dihapus untuk teks notifikasi
+
     $user = $pengajuan->user;
     $namaPegawai = $user ? $user->nama : 'Pegawai';
     $jenisTeks = ucfirst($pengajuan->jenis_pengajuan);
     
-    // Hapus file fisik jika ada
     if ($pengajuan->bukti_file) {
         $publicHtmlPath = base_path('../');
         if (file_exists($publicHtmlPath . '/uploads/pengajuan/' . $pengajuan->bukti_file)) {
@@ -286,13 +257,11 @@ public function destroy($id)
 
     $pengajuan->delete();
 
-    // ==================== LOGIKA NOTIFIKASI DESTROY KEPSEK ====================
     $kepsek = User::where('role', 'kepala_sekolah')->first();
 
     if ($kepsek) {
         $pesanNotif = 'Tim Kurikulum menghapus data ' . $jenisTeks . ' : ' . $namaPegawai;
 
-        // A. SIMPAN KE DATABASE LOKAL
         \App\Models\Notifikasi::create([
             'id_user' => $kepsek->id_user,
             'judul' => 'Penghapusan Data Perizinan',
@@ -300,7 +269,6 @@ public function destroy($id)
             'dibaca' => 'belum',
         ]);
 
-        // B. KIRIM PUSH NOTIFICATION FCM REALTIME
         if (method_exists($this, 'sendFcmNotification')) {
             $this->sendFcmNotification(
                 $kepsek->id_user, 
@@ -312,7 +280,6 @@ public function destroy($id)
             );
         }
     }
-    // ================================================================
 
     return redirect()->back()->with('success', 'Data perizinan berhasil dihapus.');
 }
@@ -332,7 +299,6 @@ public function destroy($id)
         }
 
         if ($request->jenis) {
-            // Disesuaikan dengan nama kolom asli: jenis_pengajuan
             $query->where('jenis_pengajuan', $request->jenis);
         }
 

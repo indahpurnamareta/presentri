@@ -36,7 +36,6 @@ class JamKerjaController extends Controller
             'status'=> 'required',
         ]);
 
-        // Jika jadwal baru ini diset AKTIF, nonaktifkan jadwal lain terlebih dahulu
         if ($request->status === 'aktif') {
             JamKerja::where('status', 'aktif')->update(['status' => 'nonaktif']);
         }
@@ -69,7 +68,6 @@ class JamKerjaController extends Controller
             'status'=> 'required',
         ]);
 
-        // Jika jadwal ini diupdate menjadi AKTIF, nonaktifkan jadwal lain terlebih dahulu
         if ($request->status === 'aktif') {
             JamKerja::where('id_jam_kerja', '!=', $id)->where('status', 'aktif')->update(['status' => 'nonaktif']);
         }

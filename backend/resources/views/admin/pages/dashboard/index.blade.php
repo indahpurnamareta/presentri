@@ -4,13 +4,12 @@
 
 @section('content')
 
-<!-- Memasukkan Google Font "Plus Jakarta Sans" & Icon Tambahan -->
+<!--  Google Font "Plus Jakarta Sans" & Icon Tambahan -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    /* Scoped Container untuk menghindari tabrakan dengan CSS Admin bawaan */
     .saas-dashboard {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
         letter-spacing: -0.015em;
@@ -32,7 +31,6 @@
         box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.02), 0 10px 10px -5px rgba(0, 0, 0, 0.01) !important;
     }
 
-    /* Efek Glow & Warna Lembut Berbasis Emerald */
     .glow-icon {
         width: 44px;
         height: 44px;
@@ -48,7 +46,6 @@
     .glow-amber { background: rgba(245, 158, 11, 0.08); color: #f59e0b; }
     .glow-rose { background: rgba(244, 63, 94, 0.08); color: #f43f5e; }
 
-    /* Custom Progress Bar Presisi */
     .progress-micro {
         height: 6px !important;
         border-radius: 10px;
@@ -56,7 +53,6 @@
         overflow: hidden;
     }
 
-    /* SVG Donut Chart */
     .chart-donut-svg {
         transform: rotate(-90deg);
     }
@@ -74,7 +70,6 @@
         transition: stroke-dashoffset 1s ease-in-out;
     }
 
-    /* Log Item Hover Effect */
     .log-item {
         background: #f8fafc; 
         border-radius: 12px; 
@@ -101,13 +96,8 @@
 
     <!-- Row Utama -->
     <div class="row">
-        
-        <!-- KOLOM KIRI (70%): Greeting, Utama Metrics, Status List -->
         <div class="col-xl-8 col-lg-12">
-            
-            <!-- Hero Greeting Banner (Deep Forest Emerald & Teal Gradient) -->
             <div class="card border-0 overflow-hidden mb-4 shadow-sm" style="background: linear-gradient(135deg, #022c22 0%, #064e3b 100%); border-radius: 24px; position: relative;">
-                <!-- Hiasan Background Abstrak -->
                 <div style="position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%); right: -50px; top: -50px; pointer-events: none;"></div>
                 <div style="position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.1) 0%, transparent 70%); left: -50px; bottom: -50px; pointer-events: none;"></div>
 
@@ -226,15 +216,11 @@
 
         </div>
 
-        <!-- KOLOM KANAN (30%): Ringkasan Visual, Izin, Sakit, Cuti -->
         <div class="col-xl-4 col-lg-12">
-            
-            <!-- Ringkasan Kehadiran Visual Card -->
             <div class="card saas-card mb-4">
                 <div class="card-body p-4 text-center">
                     <h6 class="font-weight-bold text-dark text-left mb-4" style="font-size: 1rem; letter-spacing: -0.02em;">Rasio Kehadiran Hari Ini</h6>
                     
-                    <!-- SVG Circular Progress dengan Gradient Emerald-Teal -->
                     <div class="position-relative d-inline-flex mb-4">
                         <svg class="chart-donut-svg" width="160" height="160" viewBox="0 0 36 36">
                             <path class="chart-donut-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
