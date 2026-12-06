@@ -50,8 +50,25 @@ Presentri is a mobile-based attendance and permission management application des
 Developed the application as a final-year project, covering requirements analysis, system design, implementation, and testing.
 
 ## Testing
+### Testing Overview
+Conducted manual functional testing using TestRail to manage test cases, execute test scenarios, and document testing results across Presentri's web and mobile applications.
+![Testing Overview](docs/screenshots/overview_testrail.png)
 
-The application underwent User Acceptance Testing (UAT) and usability evaluation using the System Usability Scale (SUS), achieving a score of 86.56.
+### Test Case Design
+Designed and documented 80+ test cases covering various scenarios to validate the functionality of Presentri's web and mobile applications.
+![Test Case Design](docs/screenshots/testcase.png)
+
+### Test Execution
+Executed test cases using TestRail, recorded actual results, and evaluated application behavior against expected results to identify functional issues.
+![Test Execution](docs/screenshots/testrun.png)
+![Test Execution](docs/screenshots/testrun2.png)
+![Test Execution](docs/screenshots/execution.png)
+
+### Bug Reporting
+Documented and reported identified defects using Jira, including reproduction steps, expected results, and actual results.
+![Bug Reporting](docs/screenshots/bug1.png)
+![Bug Reporting](docs/screenshots/bug1-1.png)
+
 
 ## 🔗 Live QA Documentation
 - **Google Sheets Test Portfolio:** [[Manual Test]](https://docs.google.com/spreadsheets/d/1aVC6Dqrq1EivC3RnAOt8mX12QLYsQT9Xm4Y_INJkDQA/edit?usp=sharing)
